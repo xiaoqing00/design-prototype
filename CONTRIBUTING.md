@@ -10,7 +10,7 @@ To do it by hand, follow the steps below.
 |---|---|
 | A new **rule or standard** (a DSS control, an agency guideline) | A file in `skills/buddy-rulebook/references/<intl \| sg \| sgds \| ux>/`, listed in `skills/buddy-rulebook/SKILL.md` and `sources.md`. Every skill picks it up. |
 | A new **thing the buddy does** (critique, IA, Power Apps handoff) | A new folder in `skills/` |
-| A new **design system** | A rule file in the rulebook, plus a folder in the DesignSystem repo |
+| A new **design system** | A rule file in the rulebook, plus a folder in the design-prototype repo |
 
 ## 2. Create the folder
 ```
@@ -49,7 +49,7 @@ Offer `fix` or `report`.
 
 ## 4. Test
 - Try the trigger phrases in Claude and check the skill is picked.
-- Run it on a real design, e.g. `designs/bdvl-bus-licence` in the DesignSystem repo.
+- Run it on a real design, e.g. `designs/bdvl-bus-licence` in the design-prototype repo.
 - For skills that output HTML, run `python3 skills/verify/scripts/html_audit.py <file>` and render the page.
 
 ## 5. Release
