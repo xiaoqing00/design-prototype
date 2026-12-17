@@ -13,10 +13,36 @@ Target build platform: **OutSystems Developer Cloud (ODC)**. Power Apps is on th
 Designs made with the buddy live in a separate repo: [quinnie-zhang/design-prototype](https://github.com/quinnie-zhang/design-prototype), under `designs/`.
 
 ## Install
+
+### From GitHub, no download (Claude Code)
+This repo is a plugin marketplace called `quinnie-design-tools`. Because the repo is private, sign in to GitHub on your machine once:
+```bash
+gh auth login && gh auth setup-git
+```
+Then, in a Claude Code session:
+```
+/plugin install design-buddy --marketplace quinnie-zhang/design-buddy
+```
+Or from your shell:
+```bash
+claude plugin marketplace add quinnie-zhang/design-buddy
+claude plugin install design-buddy@quinnie-design-tools
+```
+
+**Get the latest version:**
+- Once: `claude plugin marketplace update quinnie-design-tools`, then `claude plugin update design-buddy@quinnie-design-tools`
+- Automatically: in Claude Code, open `/plugin` › **Marketplaces** › `quinnie-design-tools` and turn on auto-update
+
+Users only receive a release when `version` in `.claude-plugin/plugin.json` changes, so bump it with every release.
+
+### As a file (Claude app)
 ```bash
 ./scripts/package.sh          # creates dist/design-buddy.plugin
 ```
-Then add `dist/design-buddy.plugin` in Claude (Explore › Plugins, if your organization allows plugins). Or ask Claude to package and send it to you.
+Then add `dist/design-buddy.plugin` in Claude (Explore › Plugins › Add › Upload plugin, if your organization allows plugins). Or ask Claude to package and send it to you.
+
+### For a whole Team or Enterprise organization
+An owner can go to **Organization settings › Plugins & skills › Add › Sync from GitHub** and pick this repo. Members then get the plugin without needing GitHub access, and it can re-sync automatically on every push to `main`.
 
 ## Skills
 
