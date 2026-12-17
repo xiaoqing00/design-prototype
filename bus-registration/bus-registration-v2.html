@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Before you start – Register a bus and driver – Agency name</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="bus-registration-v2.sgds.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.34.0"></script>
+  <script defer src="bus-registration-v2.js"></script>
+
+  <!-- WOGAA analytics: add the agency's own WOGAA script here before launch. Do not invent an ID. -->
+</head>
+<body>
+  <sgds-masthead fluid></sgds-masthead>
+
+  <sgds-mainnav fluid>
+    <a slot="brand" href="/"><img src="logo.svg" alt="Agency name homepage" width="130" height="40" /></a>
+    <sgds-mainnav-item active><a href="/bus-services">Bus services</a></sgds-mainnav-item>
+    <sgds-mainnav-item><a href="/help" id="nav-help">Help</a></sgds-mainnav-item>
+    <sgds-mainnav-profile slot="profile" label="Tan Ah Kow" secondaryText="Sunrise Coaches Pte Ltd" ariaLabel="Account menu for Tan Ah Kow" close="outside">
+      <sgds-dropdown-item ariaLabel="My applications"><a href="/applications">My applications</a></sgds-dropdown-item>
+      <sgds-dropdown-item ariaLabel="Log out"><a href="/logout">Log out</a></sgds-dropdown-item>
+    </sgds-mainnav-profile>
+  </sgds-mainnav>
+
+  <main id="main" class="sgds-container sgds:py-layout-md">
+    <sgds-alert show variant="warning" outlined title="Prototype">
+      This is a design prototype with dummy data. Nothing you enter is sent anywhere. To see the failure page, add #fail to the page address before you submit.
+    </sgds-alert>
+
+    <div class="sgds-grid sgds:mt-layout-sm">
+      <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+
+        <h1 id="page-h1" class="sgds:text-heading-xl sgds:font-bold sgds:text-heading-default sgds:mb-layout-xs" tabindex="-1">Register a bus and driver</h1>
+
+        <!-- ===================== Prerequisites (DSS TX-2) ===================== -->
+        <section id="view-start" aria-label="Before you start">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">
+            Register a private bus and its main driver so the bus can operate on public roads. It takes about 15 minutes. You can save your progress and come back within 30 days.
+          </p>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-sm">Before you start</h2>
+          <p class="sgds:text-body-md sgds:text-body-default sgds:mb-component-sm">You will need:</p>
+          <ul class="sgds:text-body-md sgds:text-body-default sgds:mb-layout-sm sgds:list-disc sgds:pl-layout-sm">
+            <li>the bus's vehicle registration number and chassis number, from the vehicle log card</li>
+                        <li>the driver's NRIC or FIN, Class 4 driving licence, and Bus Driver Vocational Licence (BDVL) details</li>
+            <li>a copy of the vehicle log card and the driver's BDVL, as PDF, JPG, or PNG files of up to 5 MB each</li>
+          </ul>
+
+          <sgds-alert show variant="info" outlined title="Fee">
+            The registration fee is $XX.XX (placeholder). You pay after we approve your application.
+          </sgds-alert>
+
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-sm">
+            <sgds-button id="btn-start" size="lg" ariaLabel="Start registration">Start registration</sgds-button>
+          </div>
+        </section>
+
+        <!-- ===================== Form steps ===================== -->
+        <section id="view-form" class="sgds:hidden" hidden aria-label="Application form">
+
+          <sgds-stepper id="stepper" activeStep="0" class="sgds:mb-layout-sm">
+            <sgds-step stepHeader="Bus details"></sgds-step>
+            <sgds-step stepHeader="Driver details"></sgds-step>
+            <sgds-step stepHeader="Documents"></sgds-step>
+            <sgds-step stepHeader="Review"></sgds-step>
+          </sgds-stepper>
+
+          <p id="step-status" class="sgds:text-body-md sgds:text-body-subtle sgds:mb-component-sm" role="status" aria-live="polite">Step 1 of 4</p>
+
+          <!-- Error summary (WCAG 3.3.1) -->
+          <div id="error-summary" class="sgds:hidden sgds:mb-layout-xs" hidden tabindex="-1">
+            <sgds-alert show variant="danger" outlined title="Check these fields">
+              <ul id="error-list" class="sgds:list-disc sgds:pl-layout-sm"></ul>
+            </sgds-alert>
+          </div>
+
+          <!-- Draft saved notice (DSS TX-5) -->
+          <div id="draft-notice" class="sgds:hidden sgds:mb-layout-xs" hidden role="status" aria-live="polite">
+            <sgds-alert show variant="success" outlined title="Draft saved">
+              Your draft is saved until 16 January 2027. Find it under My applications.
+            </sgds-alert>
+          </div>
+
+          <form id="reg-form" action="#" method="post">
+
+            <!-- Step 1: Bus details -->
+            <fieldset id="step-0" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0">
+              <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Bus details</legend>
+              <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+
+              <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                <sgds-input id="f-vrn" name="vehicleRegNo" label="Vehicle registration number" hintText="As shown on the vehicle log card, for example PC1234X" placeholder="" autocomplete="off" pattern="[A-Za-z]{1,3}[0-9]{1,4}[A-Za-z]" required hasFeedback="both" invalidFeedback="Enter the vehicle registration number in the format PC1234X"></sgds-input>
+
+                <sgds-input id="f-chassis" name="chassisNo" label="Chassis number" hintText="17 letters and numbers, as shown on the vehicle log card" placeholder="" autocomplete="off" minlength="17" maxlength="17" required hasFeedback="both" invalidFeedback="Enter the 17-character chassis number"></sgds-input>
+
+                <sgds-radio-group id="f-type" name="busType" label="Type of bus" required hasFeedback invalidFeedback="Select the type of bus">
+                  <sgds-radio value="single">Single-deck bus</sgds-radio>
+                  <sgds-radio value="double">Double-deck bus</sgds-radio>
+                  <sgds-radio value="mini">Minibus (up to 23 passenger seats)</sgds-radio>
+                </sgds-radio-group>
+
+                <sgds-select id="f-make" name="make" label="Make" placeholder="Select a make" required hasFeedback invalidFeedback="Select the make of the bus">
+                  <sgds-select-option value="Volvo">Volvo</sgds-select-option>
+                  <sgds-select-option value="Scania">Scania</sgds-select-option>
+                  <sgds-select-option value="Mercedes-Benz">Mercedes-Benz</sgds-select-option>
+                  <sgds-select-option value="MAN">MAN</sgds-select-option>
+                  <sgds-select-option value="Other">Other</sgds-select-option>
+                </sgds-select>
+
+                <sgds-input id="f-year" name="yearMade" type="number" label="Year of manufacture" hintText="For example, 2022" placeholder="" min="2000" max="2027" required hasFeedback="both" invalidFeedback="Enter a year from 2000 to 2027"></sgds-input>
+
+                <sgds-input id="f-seats" name="seats" type="number" label="Number of passenger seats" hintText="Do not include the driver's seat" placeholder="" min="1" max="120" required hasFeedback="both" invalidFeedback="Enter a number of seats from 1 to 120"></sgds-input>
+
+                <sgds-input id="f-uen" name="uen" label="Company UEN" value="201912345K" readonly hintText="Filled in from your Corppass login for Sunrise Coaches Pte Ltd. To change it, ask your Corppass administrator." placeholder="" autocomplete="off"></sgds-input>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: Driver details -->
+            <fieldset id="step-1" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0 sgds:hidden" hidden>
+              <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Main driver's details</legend>
+              <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+
+              <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                <sgds-input id="f-name" name="driverName" label="Full name" hintText="As shown on the driver's NRIC or FIN card" placeholder="" autocomplete="name" required hasFeedback="both" invalidFeedback="Enter the driver's full name"></sgds-input>
+
+                <sgds-input id="f-nric" name="driverNric" label="NRIC or FIN" hintText="For example, S1234567A" placeholder="" autocomplete="off" pattern="[STFGMstfgm][0-9]{7}[A-Za-z]" required hasFeedback="both" invalidFeedback="Enter a valid NRIC or FIN, for example S1234567A"></sgds-input>
+
+                <sgds-datepicker id="f-dob" name="driverDob" label="Date of birth" hintText="For example, 12/03/1980. The driver must be at least 21 years old." maxDate="2005-12-17T00:00:00.000Z" required hasFeedback invalidFeedback="Enter the driver's date of birth. The driver must be at least 21 years old."></sgds-datepicker>
+
+                <sgds-input id="f-mobile" name="driverMobile" type="tel" label="Mobile number" hintText="8-digit Singapore number, for example 9123 4567" placeholder="" autocomplete="tel-national" pattern="[89][0-9]{3} ?[0-9]{4}" required hasFeedback="both" invalidFeedback="Enter an 8-digit mobile number starting with 8 or 9"></sgds-input>
+
+                <sgds-input id="f-email" name="driverEmail" type="email" label="Email address (optional)" hintText="We send updates about this application to this address" placeholder="" autocomplete="email" hasFeedback="both" invalidFeedback="Enter an email address in the format name@example.com"></sgds-input>
+
+                <sgds-input id="f-bdvl" name="bdvlNo" label="Bus Driver Vocational Licence (BDVL) number" hintText="As shown on the BDVL card" placeholder="" autocomplete="off" required hasFeedback="both" invalidFeedback="Enter the BDVL number"></sgds-input>
+
+                <sgds-datepicker id="f-bdvl-exp" name="bdvlExpiry" label="BDVL expiry date" hintText="The licence must be valid for at least 3 more months." minDate="2027-03-17T00:00:00.000Z" required hasFeedback invalidFeedback="Enter an expiry date at least 3 months from today"></sgds-datepicker>
+
+                <sgds-radio-group id="f-relief" name="hasRelief" label="Do you want to add a relief driver?" hintText="A relief driver covers for the main driver. You can add one later." value="no" required hasFeedback invalidFeedback="Select yes or no">
+                  <sgds-radio value="no">No</sgds-radio>
+                  <sgds-radio value="yes">Yes</sgds-radio>
+                </sgds-radio-group>
+
+                <div id="relief-fields" class="sgds:hidden sgds:flex-col sgds:gap-layout-xs sgds:border-l-4 sgds:border-default sgds:pl-layout-xs" hidden>
+                  <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">Relief driver</h2>
+                  <sgds-input id="f-r-name" name="reliefName" label="Relief driver's full name" hintText="As shown on the NRIC or FIN card" placeholder="" autocomplete="off" hasFeedback="both" invalidFeedback="Enter the relief driver's full name"></sgds-input>
+                  <sgds-input id="f-r-nric" name="reliefNric" label="Relief driver's NRIC or FIN" hintText="For example, S7654321B" placeholder="" autocomplete="off" pattern="[STFGMstfgm][0-9]{7}[A-Za-z]" hasFeedback="both" invalidFeedback="Enter a valid NRIC or FIN, for example S7654321B"></sgds-input>
+                  <sgds-input id="f-r-bdvl" name="reliefBdvl" label="Relief driver's BDVL number" placeholder="" autocomplete="off" hasFeedback="both" invalidFeedback="Enter the relief driver's BDVL number"></sgds-input>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 3: Documents -->
+            <fieldset id="step-2" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0 sgds:hidden" hidden>
+              <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Documents</legend>
+              <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional). Upload PDF, JPG, or PNG files of up to 5 MB each.</p>
+
+              <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                <sgds-file-upload id="f-logcard" name="logCard" label="Vehicle log card" hintText="A clear copy showing the registration and chassis numbers" accept=".pdf,.jpg,.jpeg,.png" required hasFeedback invalidFeedback="Upload a copy of the vehicle log card">Choose file</sgds-file-upload>
+
+                <sgds-file-upload id="f-bdvl-doc" name="bdvlCopy" label="Main driver's BDVL" hintText="Front and back of the card" accept=".pdf,.jpg,.jpeg,.png" multiple required hasFeedback invalidFeedback="Upload a copy of the driver's BDVL">Choose files</sgds-file-upload>
+
+                <sgds-file-upload id="f-insurance" name="insurance" label="Motor insurance certificate (optional)" hintText="If you have it now. Otherwise we will ask for it before approval." accept=".pdf,.jpg,.jpeg,.png">Choose file</sgds-file-upload>
+              </div>
+            </fieldset>
+
+            <!-- Step 4: Review (WCAG 3.3.4) -->
+            <fieldset id="step-3" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0 sgds:hidden" hidden>
+              <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Check your answers</legend>
+              <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">Check everything is correct before you submit. You can change any answer.</p>
+
+              <div class="sgds:flex sgds:flex-col sgds:gap-layout-sm">
+                <div>
+                  <div class="sgds:flex sgds:justify-between sgds:items-center sgds:mb-component-xs">
+                    <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">Bus details</h2>
+                    <sgds-button variant="ghost" class="js-edit" data-step="0" ariaLabel="Change bus details">Change</sgds-button>
+                  </div>
+                  <sgds-description-list-group bordered id="review-bus"></sgds-description-list-group>
+                </div>
+                <div>
+                  <div class="sgds:flex sgds:justify-between sgds:items-center sgds:mb-component-xs">
+                    <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">Driver details</h2>
+                    <sgds-button variant="ghost" class="js-edit" data-step="1" ariaLabel="Change driver details">Change</sgds-button>
+                  </div>
+                  <sgds-description-list-group bordered id="review-driver"></sgds-description-list-group>
+                </div>
+                <div>
+                  <div class="sgds:flex sgds:justify-between sgds:items-center sgds:mb-component-xs">
+                    <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">Documents</h2>
+                    <sgds-button variant="ghost" class="js-edit" data-step="2" ariaLabel="Change documents">Change</sgds-button>
+                  </div>
+                  <sgds-description-list-group bordered id="review-docs"></sgds-description-list-group>
+                </div>
+
+                <sgds-checkbox id="f-declare" name="declaration" value="yes" hasDefaultSlot required hasFeedback invalidFeedback="Confirm the declaration to submit">
+                  I declare that the information I have given is true and complete. I understand that giving false information is an offence.
+                </sgds-checkbox>
+              </div>
+            </fieldset>
+
+            <!-- Actions: primary right of secondary, spaced from Back -->
+            <div class="sgds:flex sgds:flex-wrap sgds:justify-between sgds:gap-component-md sgds:mt-layout-sm sgds:pt-layout-xs sgds:border-t sgds:border-default">
+              <sgds-button id="btn-back" variant="outline" size="lg" ariaLabel="Back">Back</sgds-button>
+              <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                <sgds-button id="btn-save" variant="ghost" size="lg" ariaLabel="Save draft">Save draft</sgds-button>
+                <sgds-button id="btn-next" size="lg" ariaLabel="Continue">Continue</sgds-button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===================== Success (DSS TX-9/10/12/13) ===================== -->
+        <section id="view-done" class="sgds:hidden" hidden aria-label="Confirmation">
+
+          <sgds-alert show variant="success" outlined title="We have received your application">
+            Your reference number is <strong id="ref-no">BUS-2026-004821</strong>. Keep it for your records. We have also sent an acknowledgement by text message to the main driver, and by email if you gave an email address.
+          </sgds-alert>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-sm">What happens next</h2>
+          <ol class="sgds:text-body-md sgds:text-body-default sgds:list-decimal sgds:pl-layout-sm sgds:mb-layout-sm">
+            <li>We check your application within five working days.</li>
+            <li>We email or text the main driver if we need more information.</li>
+            <li>Once approved, you get a payment link for the registration fee.</li>
+            <li>After payment, the bus is registered, and you can download the certificate under My applications.</li>
+          </ol>
+
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+            <sgds-button href="/applications" size="lg" ariaLabel="Go to My applications">Go to My applications</sgds-button>
+            <sgds-button id="btn-print" variant="outline" size="lg" ariaLabel="Print this page">Print this page</sgds-button>
+          </div>
+        </section>
+
+
+        <!-- ===================== Failure (DSS TX-9/10) ===================== -->
+        <section id="view-fail" class="sgds:hidden" hidden aria-label="Submission failed">
+          <sgds-alert show variant="danger" outlined title="We could not submit your application">
+            Our system did not respond in time. Your answers are saved as a draft, so you do not need to enter them again.
+          </sgds-alert>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-sm">What you can do</h2>
+          <ul class="sgds:text-body-md sgds:text-body-default sgds:list-disc sgds:pl-layout-sm sgds:mb-layout-sm">
+            <li>Try again now. Most problems like this clear within a few minutes.</li>
+            <li>Come back later and continue from My applications. Your draft is kept until 16 January 2027.</li>
+            <li>If it keeps happening, call 6123 4567 and quote error code SUB-503. We will help you submit.</li>
+          </ul>
+
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+            <sgds-button id="btn-retry" size="lg" ariaLabel="Try submitting again">Try submitting again</sgds-button>
+            <sgds-button href="/applications" variant="outline" size="lg" ariaLabel="Go to My applications">Go to My applications</sgds-button>
+          </div>
+        </section>
+
+        <!-- Help in the same place on every view (WCAG 3.2.6, DSS BD-9) -->
+        <aside class="sgds:mt-layout-md sgds:p-component-lg sgds:bg-surface-raised sgds:rounded-lg" aria-labelledby="h-help">
+          <h2 id="h-help" class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Need help?</h2>
+          <p class="sgds:text-body-md sgds:text-body-default">
+            Read the <a href="/help/bus-registration" class="sgds:text-link-default sgds:underline">bus registration guide</a>
+            or call 6123 4567, Monday to Friday, 8:30am to 5:30pm.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <sgds-footer
+    contactHref="/contact"
+    feedbackHref="/feedback"
+    faqHref="/faq"
+    privacyHref="/privacy"
+    termsOfUseHref="/terms-of-use"
+    sitemapHref="/sitemap"
+  ></sgds-footer>
+</body>
+</html>
