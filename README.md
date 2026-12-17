@@ -1,4 +1,4 @@
-# Design Buddy (v0.2.1)
+# Design Buddy (v0.2.2)
 
 A Claude plugin that helps Singapore Government design teams design, code, check, fix and hand off digital services that follow:
 

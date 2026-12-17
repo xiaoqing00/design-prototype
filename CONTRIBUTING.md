@@ -53,10 +53,10 @@ Offer `fix` or `report`.
 - For skills that output HTML, run `python3 skills/verify/scripts/html_audit.py <file>` and render the page.
 
 ## 5. Release
-1. Bump `version` in `.claude-plugin/plugin.json` (new skill: minor, e.g. 0.2.1 → 0.3.0; fixes: patch).
-2. Add the skill to the README table and a line to CHANGELOG.md.
-3. Open a pull request.
-4. After merging, run `./scripts/package.sh` and reinstall the plugin.
+1. Bump `version` in `.claude-plugin/plugin.json` (new skill: minor, e.g. 0.2.2 → 0.3.0; fixes: patch). Without a bump, nobody receives the change.
+2. Add a `## <version> — <date>` section to CHANGELOG.md, and add any new skill to the README table.
+3. Open a pull request and merge it to `main`.
+4. The **Release plugin** GitHub Action then publishes a Release `v<version>` with the changelog notes and `design-buddy.plugin` attached. People watching Releases get an email; Claude Code users with auto-update get it on their next session.
 
 ## Roadmap
 `critique`, `copy` → `discover`, `ideate`, `ux-strategy`, `info-architecture` → `scan` (live URL), `buddy` (entry point) → `powerapps-handoff`.

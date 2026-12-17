@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.2 — 17 December 2026
 - Repo is now a plugin marketplace (`quinnie-design-tools`): install and update straight from GitHub with Claude Code.
+- Automatic GitHub Releases: every version bump on `main` publishes release notes and a ready-to-install `design-buddy.plugin` file.
 
 ## 0.2.1 — 17 December 2026
 - `code`: four new rules learned from the BDVL prototype: toggle the `sgds:hidden` class (not only the `hidden` attribute); no `novalidate` on forms that use SGDS validation; use `sgds-alert` instead of `sgds-system-banner` for notices; use `outlined` danger alerts for error summaries.
