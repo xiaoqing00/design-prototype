@@ -1,0 +1,14 @@
+{
+  "name": "quinnie-design-tools",
+  "description": "Design tools for Singapore Government digital services",
+  "owner": {
+    "name": "Quinnie Zhang"
+  },
+  "plugins": [
+    {
+      "name": "design-buddy",
+      "source": "./",
+      "description": "Design, code, verify, fix and hand off screens against SGDS v3, WCAG 2.2 AA, DSS/IM8, SS 618 and UX rules"
+    }
+  ]
+}
