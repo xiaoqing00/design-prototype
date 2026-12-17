@@ -1,0 +1,10 @@
+{
+  "name": "design-buddy",
+  "version": "0.2.1",
+  "description": "Design buddy for Singapore Government digital services: designs, codes, verifies, fixes and reports on screens against SGDS v3, WCAG 2.2 AA, the Digital Service Standards (DSS, under IM8) and UX principles, with handoff to OutSystems ODC.",
+  "author": {
+    "name": "Design Buddy team"
+  },
+  "license": "MIT",
+  "keywords": ["sgds", "wcag", "accessibility", "dss", "im8", "govtech", "outsystems", "odc", "design-system"]
+}
