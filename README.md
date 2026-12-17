@@ -44,7 +44,7 @@ Version **1.1 (December 2026)**, in `skills/buddy-rulebook/references/`:
 - `severity.md`: severity levels, scoring and verdicts
 - `sources.md`: every source, with its version, date and URL
 
-**Rulebook owner:** _[name]_. Review the sources each quarter; when SGDS, the DSS or WCAG changes, update the reference file and `sources.md`, bump the rulebook version, and note it in [CHANGELOG.md](CHANGELOG.md).
+**Rulebook owner:** _[Quinnie]_. Review the sources each quarter; when SGDS, the DSS or WCAG changes, update the reference file and `sources.md`, bump the rulebook version, and note it in [CHANGELOG.md](CHANGELOG.md).
 
 ## Adding or changing skills
 See [CONTRIBUTING.md](CONTRIBUTING.md).
