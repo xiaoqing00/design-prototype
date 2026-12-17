@@ -10,7 +10,7 @@ A Claude plugin that helps Singapore Government design teams design, code, check
 
 Target build platform: **OutSystems Developer Cloud (ODC)**. Power Apps is on the roadmap.
 
-Designs made with the buddy live in a separate repo: [quinnie-zhang/DesignSystem](https://github.com/quinnie-zhang/DesignSystem), under `designs/`.
+Designs made with the buddy live in a separate repo: [quinnie-zhang/design-prototype](https://github.com/quinnie-zhang/design-prototype), under `designs/`.
 
 ## Install
 ```bash
