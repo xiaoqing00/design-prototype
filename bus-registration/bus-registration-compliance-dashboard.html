@@ -8,9 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#525b6b,#a7b0c0);--line:light-dark(#dfe3ea,#2a3345);--soft:light-dark(#f3f5f8,#171e2c);--acc:light-dark(#0b5cad,#6cb2ff);
+:root{--bg:#ffffff;--ink:#141a26;--mute:#525b6b;--line:#dfe3ea;--soft:#f3f5f8;--acc:#0b5cad;
+--crit:#b3001b;--maj:#b45309;--min:#7a6400;--adv:#5b6472;
+--pass:#0f7a3d;--fail:#b3001b;--na:#8a93a3;--nt:#3f6aa8;--nr:#b45309}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#525b6b,#a7b0c0);--line:light-dark(#dfe3ea,#2a3345);--soft:light-dark(#f3f5f8,#171e2c);--acc:light-dark(#0b5cad,#6cb2ff);
 --crit:light-dark(#b3001b,#ff7a8a);--maj:light-dark(#b45309,#ffb35c);--min:light-dark(#7a6400,#e8cf55);--adv:light-dark(#5b6472,#a7b0c0);
---pass:light-dark(#0f7a3d,#5fd08f);--fail:light-dark(#b3001b,#ff7a8a);--na:light-dark(#8a93a3,#6f7888);--nt:light-dark(#3f6aa8,#87a9dc);--nr:light-dark(#b45309,#ffb35c)}
+--pass:light-dark(#0f7a3d,#5fd08f);--fail:light-dark(#b3001b,#ff7a8a);--na:light-dark(#8a93a3,#6f7888);--nt:light-dark(#3f6aa8,#87a9dc);--nr:light-dark(#b45309,#ffb35c)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:80px}
