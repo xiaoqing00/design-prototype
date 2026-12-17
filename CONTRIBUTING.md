@@ -47,16 +47,19 @@ Offer `fix` or `report`.
 - Keep `SKILL.md` short. Put long checklists in `references/`.
 - Point to the rulebook rather than copying rules into the skill.
 
-## 4. Test
+## 4. Connect it to `buddy`
+Add a row for the new skill to the intent table in `skills/buddy/SKILL.md`, and remove it from that file's "Not available yet" list, so `/design-buddy:buddy` can route to it.
+
+## 5. Test
 - Try the trigger phrases in Claude and check the skill is picked.
 - Run it on a real design, e.g. `designs/bdvl-bus-licence` in the design-prototype repo.
 - For skills that output HTML, run `python3 skills/verify/scripts/html_audit.py <file>` and render the page.
 
-## 5. Release
+## 6. Release
 1. Bump `version` in `.claude-plugin/plugin.json` (new skill: minor, e.g. 0.2.2 → 0.3.0; fixes: patch). Without a bump, nobody receives the change.
 2. Add a `## <version> — <date>` section to CHANGELOG.md, and add any new skill to the README table.
 3. Open a pull request and merge it to `main`.
 4. The **Release plugin** GitHub Action then publishes a Release `v<version>` with the changelog notes and `design-buddy.plugin` attached. People watching Releases get an email; Claude Code users with auto-update get it on their next session.
 
 ## Roadmap
-`critique`, `copy` → `discover`, `ideate`, `ux-strategy`, `info-architecture` → `scan` (live URL), `buddy` (entry point) → `powerapps-handoff`.
+`critique`, `copy` → `discover`, `ideate`, `ux-strategy`, `info-architecture` → `scan` (live URL) → `powerapps-handoff`.

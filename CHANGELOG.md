@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.0 — 17 December 2026
+- New `buddy` skill: one entry point, `/design-buddy:buddy`. It works out what you need, gathers context once (transactional, DSS profile, older adults, platform) and chains the right skills, e.g. code → verify → fix. With nothing after the command, it offers a short menu.
+
 ## 0.2.2 — 17 December 2026
 - Repo is now a plugin marketplace (`quinnie-design-tools`): install and update straight from GitHub with Claude Code.
 - Automatic GitHub Releases: every version bump on `main` publishes release notes and a ready-to-install `design-buddy.plugin` file.
