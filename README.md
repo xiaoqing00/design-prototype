@@ -1,4 +1,4 @@
-# Design Buddy (v0.2.2)
+# Design Buddy (v0.3.0)
 
 A Claude plugin that helps Singapore Government design teams design, code, check, fix and hand off digital services that follow:
 
@@ -48,6 +48,7 @@ An owner can go to **Organization settings › Plugins & skills › Add › Sync
 
 | Skill | Use it to |
 |---|---|
+| **`/design-buddy:buddy`** | **Start here.** Describe what you need; the buddy picks and chains the right skills (e.g. code → verify → fix) |
 | `/design-buddy:code` | Turn a user story, brief or screenshot into a compliant HTML/CSS prototype using SGDS components and tokens |
 | `/design-buddy:verify` | Check a screenshot, HTML file or Figma link against the rulebook |
 | `/design-buddy:fix` | Generate a corrected version with a change log |
