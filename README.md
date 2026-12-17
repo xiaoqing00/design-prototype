@@ -6,13 +6,13 @@ A 4-step SGDS prototype: bus details, driver details, documents, check your answ
 
 | Page | Open in your browser | Source |
 |---|---|---|
-| Prototype v3 (latest) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-v3.html) · [HTML preview](https://htmlpreview.github.io/?https://github.com/xiaoqing00/design-prototype/blob/main/bus-registration/bus-registration-v3-standalone.html) | [v3 files](bus-registration/) |
-| Compliance dashboard (checks v2) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-compliance-dashboard.html) · [HTML preview](https://htmlpreview.github.io/?https://github.com/xiaoqing00/design-prototype/blob/main/bus-registration/bus-registration-compliance-dashboard.html) | [dashboard](bus-registration/bus-registration-compliance-dashboard.html) |
-| Prototype v2 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-v2.html) | |
-| Prototype v1 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-v1.html) | |
+| Prototype v3 (latest) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-v3.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/bus-registration/bus-registration-v3.html) | [v3 files](bus-registration/) |
+| Compliance dashboard (checks v2) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-compliance-dashboard.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/bus-registration/bus-registration-compliance-dashboard.html) | [dashboard](bus-registration/bus-registration-compliance-dashboard.html) |
+| Prototype v2 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-v2.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/bus-registration/bus-registration-v2.html) | |
+| Prototype v1 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/bus-registration/bus-registration-v1.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/bus-registration/bus-registration-v1.html) | |
 
 - **GitHub Pages** links work once Pages is turned on in Settings → Pages (branch `main`, folder `/ (root)`).
-- **HTML preview** links work now, through the third-party htmlpreview.github.io service.
+- **Quick view** links work now, through the third-party raw.githack.com service, which serves the files from `main` as they are. It can lag a few minutes behind a new push.
 - To see the failure page, add `#fail` to the end of the address before you submit.
 
 Built with SGDS web components 3.34.0.
