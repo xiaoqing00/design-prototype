@@ -6,32 +6,34 @@ A staff portal (sidebar app) where officers request new digital products, track 
 
 | Page | Open in your browser | Source |
 |---|---|---|
+| Prototype v2 (latest) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v2.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v2.html) | [files](it-portal/) |
+| Sign-in page (v2) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v2-signin.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v2-signin.html) | |
 | Prototype v1 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v1.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v1.html) | [files](it-portal/) |
 
 ### Page map
 
-| # | Page | Who uses it | What it does | In v1 |
+| # | Page | Who uses it | What it does | Built in |
 |---|---|---|---|---|
-| 1 | Home | Everyone | Quick actions, products at a glance, your tasks, updates | Yes |
-| 2 | New request | Any officer | Before you start, 4 steps (the need, approach, data and risk, check your answers), then success or failure page | Yes |
-| 3 | My requests | Requesters | Drafts and submitted requests, with reference numbers and status | Yes |
-| 4 | Product portfolio | Everyone | Search and filter every product by approach and stage, with an empty state | Yes |
-| 5 | Product detail | Product teams | About, delivery (sprints), compliance gates, and team | Yes |
-| 6 | Agile delivery | Delivery leads, teams | Team health this sprint, ceremonies, definition of done | Yes |
-| 7 | Low-code apps | Low-code developers | Reusable ODC modules, app environments, platform guardrails | Yes |
-| 8 | AI use cases | Everyone, AI Governance | AI use case register with risk and human oversight, approved AI tools | Yes |
-| 9 | Approvals | Reviewers | Reviews waiting for you, and done | Yes |
-| 10 | Guides and standards | Everyone | Playbooks, guardrails, checklists, training | Yes |
-| 11 | Help and contact | Everyone | Service desk, office hours, common questions | Yes |
-| 12 | Sign in and access denied | Everyone | Staff single sign-on; a clear page when a role is missing | Next |
-| 13 | AI risk assessment form | Product owners, AI Governance | The full risk questionnaire and the reviewer's decision screen | Next |
-| 14 | Low-code environment request | Low-code developers | Ask for an ODC development, test or production environment | Next |
+| 1 | Home | Everyone | Quick actions, products at a glance, your tasks, updates | v1 |
+| 2 | New request | Any officer | Before you start, 4 steps (the need, approach, data and risk, check your answers), then success or failure page | v1 |
+| 3 | My requests | Requesters | Drafts and submitted requests, with reference numbers and status | v1 |
+| 4 | Product portfolio | Everyone | Search and filter every product by approach and stage, with an empty state | v1 |
+| 5 | Product detail | Product teams | About, delivery (sprints), compliance gates, and team | v1 |
+| 6 | Agile delivery | Delivery leads, teams | Team health this sprint, ceremonies, definition of done | v1 |
+| 7 | Low-code apps | Low-code developers | Reusable ODC modules, app environments, platform guardrails | v1 |
+| 8 | AI use cases | Everyone, AI Governance | AI use case register with risk and human oversight, approved AI tools | v1 |
+| 9 | Approvals | Reviewers | Reviews waiting for you, and done | v1 |
+| 10 | Guides and standards | Everyone | Playbooks, guardrails, checklists, training | v1 |
+| 11 | Help and contact | Everyone | Service desk, office hours, common questions | v1 |
+| 12 | Sign in and access denied | Everyone | Staff single sign-on; a clear page when a role is missing | v2 |
+| 13 | AI risk assessment form | Product owners, AI Governance | The full risk questionnaire with a live risk-level preview, and the reviewer's decision screen | v2 |
+| 14 | Low-code environment request | Low-code developers | Ask for an ODC development, test or production environment | v2 |
 | 15 | Reports | Management | Portfolio health, delivery trends, AI risk over time, spend | Next |
 | 16 | Administration | Portal admins | Users and roles, divisions, checklists and templates | Next |
 | 17 | Notifications and profile | Everyone | Alerts, email preferences, your roles | Next |
-| 18 | System pages | Everyone | Page not found, service error, session timeout | Next |
+| 18 | System pages | Everyone | Page not found, service error, session timeout | v2 |
 
-To see the request failure page, add `?fail` after `.html` in the address, then submit a request.
+To see other states in v2, add one of these after `.html` in the address: `?fail` (request not sent), `?role=requester` (no access to Approvals) or `?timeout` (session timeout warning). Go to `#error` for the service error page, or any unknown address such as `#xyz` for page not found.
 
 Built with SGDS web components 3.34.0.
 

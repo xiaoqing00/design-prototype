@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home – Digital Delivery Hub – IT Department</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="it-portal-v2.sgds.css" />
+  <link rel="stylesheet" href="it-portal-v2.theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.34.0"></script>
+  <script defer src="it-portal-v2.js"></script>
+
+  <!-- WOGAA analytics: add the agency's own WOGAA script here before launch. Do not invent an ID. -->
+</head>
+<body>
+<div class="sgds:h-screen sgds:flex sgds:flex-col sgds:overflow-hidden">
+
+  <!-- Sticky top bar: Government Banner first (DSS TL-3), then agency logo top-left (TL-2) -->
+  <div class="sgds:flex-none">
+    <sgds-masthead fluid></sgds-masthead>
+    <a href="#main" class="sgds:sr-only sgds:focus:not-sr-only sgds:focus:block sgds:focus:p-component-md sgds:focus:bg-surface-default sgds:focus:text-link-default sgds:focus:underline">Skip to main content</a>
+    <sgds-mainnav fluid>
+      <a slot="brand" href="#home"><img src="logo.svg" alt="IT Department, Digital Delivery Hub home" width="130" height="40" /></a>
+      <sgds-mainnav-item><a href="#guides">Guides and standards</a></sgds-mainnav-item>
+      <sgds-mainnav-item><a href="#help">Help</a></sgds-mainnav-item>
+      <sgds-mainnav-profile slot="profile" label="Tan Ah Kow" secondaryText="Product owner, Grants Division" ariaLabel="Account menu for Tan Ah Kow" close="outside">
+        <sgds-dropdown-item ariaLabel="My requests"><a href="#requests">My requests</a></sgds-dropdown-item>
+        <sgds-dropdown-item ariaLabel="Sign out"><a href="it-portal-v2-signin.html">Sign out</a></sgds-dropdown-item>
+      </sgds-mainnav-profile>
+    </sgds-mainnav>
+    <!-- Small screens only: opens the portal navigation as an overlay -->
+    <div id="menu-bar" class="sgds:md:hidden sgds:border-b sgds:border-default sgds:px-component-sm sgds:py-component-xs">
+      <sgds-button id="btn-menu" variant="ghost" ariaLabel="Open portal menu" data-sidebar-toggler="true">
+        <sgds-icon slot="leftIcon" name="menu"></sgds-icon>Portal menu
+      </sgds-button>
+    </div>
+  </div>
+
+  <div class="sgds:relative sgds:flex sgds:flex-row sgds:flex-1 sgds:overflow-hidden">
+
+    <!-- Persistent left navigation -->
+    <sgds-sidebar id="sidebar" active="home" ariaLabel="Portal navigation">
+      <sgds-sidebar-item name="home" title="Home">
+        <sgds-icon name="house" slot="icon" size="md"></sgds-icon>
+        <a href="#home"></a>
+      </sgds-sidebar-item>
+
+      <sgds-sidebar-section title="Requests" name="sec-requests">
+        <sgds-sidebar-item name="new" title="New request">
+          <sgds-icon name="file-plus" slot="icon" size="md"></sgds-icon>
+          <a href="#new"></a>
+        </sgds-sidebar-item>
+        <sgds-sidebar-item name="requests" title="My requests">
+          <sgds-icon name="in-box" slot="icon" size="md"></sgds-icon>
+          <a href="#requests"></a>
+        </sgds-sidebar-item>
+      </sgds-sidebar-section>
+
+      <sgds-sidebar-section title="Products" name="sec-products">
+        <sgds-sidebar-item name="portfolio" title="Product portfolio">
+          <sgds-icon name="grid-fill" slot="icon" size="md"></sgds-icon>
+          <a href="#portfolio"></a>
+        </sgds-sidebar-item>
+        <sgds-sidebar-item name="agile" title="Agile delivery">
+          <sgds-icon name="arrow-repeat" slot="icon" size="md"></sgds-icon>
+          <a href="#agile"></a>
+        </sgds-sidebar-item>
+        <sgds-sidebar-item name="lowcode" title="Low-code apps">
+          <sgds-icon name="layers" slot="icon" size="md"></sgds-icon>
+          <a href="#lowcode"></a>
+        </sgds-sidebar-item>
+        <sgds-sidebar-item name="ai" title="AI use cases">
+          <sgds-icon name="cpu-chip-ai" slot="icon" size="md"></sgds-icon>
+          <a href="#ai"></a>
+        </sgds-sidebar-item>
+      </sgds-sidebar-section>
+
+      <sgds-sidebar-section title="Governance" name="sec-governance">
+        <sgds-sidebar-item name="approvals" title="Approvals">
+          <sgds-icon name="shield-tick" slot="icon" size="md"></sgds-icon>
+          <sgds-badge slot="indicator" outlined="" variant="white">3</sgds-badge>
+          <a href="#approvals" aria-label="Approvals, 3 waiting for you"></a>
+        </sgds-sidebar-item>
+        <sgds-sidebar-item name="guides" title="Guides and standards">
+          <sgds-icon name="file-text" slot="icon" size="md"></sgds-icon>
+          <a href="#guides"></a>
+        </sgds-sidebar-item>
+      </sgds-sidebar-section>
+
+      <sgds-sidebar-item name="help" title="Help and contact">
+        <sgds-icon name="question-circle" slot="icon" size="md"></sgds-icon>
+        <a href="#help"></a>
+      </sgds-sidebar-item>
+    </sgds-sidebar>
+
+    <div class="sgds:flex sgds:flex-col sgds:flex-1 sgds:overflow-y-auto">
+      <main id="main" tabindex="-1" class="sgds-container-sidebar sgds:py-layout-md sgds:flex-1">
+
+        <sgds-alert show variant="warning" outlined title="Prototype">
+          This is a design prototype with dummy data. Nothing you enter is sent anywhere. To see other states, add one of these after .html in the page address: ?fail (request not sent), ?role=requester (no access to Approvals), or ?timeout (session timeout warning). Go to #error to see the service error page.
+        </sgds-alert>
+
+        <h1 id="page-h1" tabindex="-1" class="sgds:text-heading-xl sgds:font-bold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-sm">Home</h1>
+
+        <!-- ============================== HOME ============================== -->
+        <section id="view-home" class="view" aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Welcome back, Tan Ah Kow. Plan, build, and govern digital products with Agile teams, low-code and AI, all in one place.</p>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Start something new</h2>
+          <div class="sgds-grid sgds:mb-layout-md">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-4">
+              <sgds-card stretchedLink>
+                <sgds-icon slot="icon" name="file-plus" size="lg"></sgds-icon>
+                <span slot="title">Request a new product</span>
+                <span slot="description">Tell us about a business need. We help you choose Agile, low-code or AI, and form a team.</span>
+                <sgds-link slot="footer"><a href="#new" aria-label="Request a new product">Start a request</a></sgds-link>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-4">
+              <sgds-card stretchedLink>
+                <sgds-icon slot="icon" name="cpu-chip-ai" size="lg"></sgds-icon>
+                <span slot="title">Register an AI use case</span>
+                <span slot="description">Every AI use must be registered and assessed for risk before you use it with real data.</span>
+                <sgds-link slot="footer"><a href="#new?approach=ai" aria-label="Register an AI use case">Register a use case</a></sgds-link>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-4">
+              <sgds-card stretchedLink>
+                <sgds-icon slot="icon" name="layers" size="lg"></sgds-icon>
+                <span slot="title">Find a reusable component</span>
+                <span slot="description">Reuse approved low-code modules, such as sign-in, payments, and notifications, before you build.</span>
+                <sgds-link slot="footer"><a href="#lowcode" aria-label="Find a reusable low-code component">Browse components</a></sgds-link>
+              </sgds-card>
+            </div>
+          </div>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Your products at a glance</h2>
+          <!-- Custom: KPI tiles built from sgds-card, SGDS has no stat-tile component -->
+          <div class="sgds-grid sgds:mb-layout-md">
+            <div class="sgds-col-2 sgds-col-sm-4 sgds-col-lg-3">
+              <sgds-card tinted hideBorder>
+                <span slot="subtitle">In delivery</span>
+                <span slot="title" class="sgds:text-heading-xl">12</span>
+                <span slot="description">3 more than last quarter</span>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-2 sgds-col-sm-4 sgds-col-lg-3">
+              <sgds-card tinted hideBorder>
+                <span slot="subtitle">Live</span>
+                <span slot="title" class="sgds:text-heading-xl">27</span>
+                <span slot="description">2 launched this month</span>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-2 sgds-col-sm-4 sgds-col-lg-3">
+              <sgds-card tinted hideBorder>
+                <span slot="subtitle">AI use cases in review</span>
+                <span slot="title" class="sgds:text-heading-xl">4</span>
+                <span slot="description">1 is high risk</span>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-2 sgds-col-sm-4 sgds-col-lg-3">
+              <sgds-card tinted hideBorder>
+                <span slot="subtitle">Waiting for you</span>
+                <span slot="title" class="sgds:text-heading-xl">3</span>
+                <span slot="description">Oldest is due 22 Dec 2026</span>
+              </sgds-card>
+            </div>
+          </div>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Your tasks</h2>
+          <sgds-table responsive="md" headerBackground class="sgds:mb-layout-md">
+            <sgds-table-row>
+              <sgds-table-head>Task</sgds-table-head>
+              <sgds-table-head>Product</sgds-table-head>
+              <sgds-table-head>Due</sgds-table-head>
+              <sgds-table-head>Status</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell><a href="#review" class="sgds:text-link-default sgds:underline">Review the AI risk assessment</a></sgds-table-cell>
+              <sgds-table-cell>Case triage assistant</sgds-table-cell>
+              <sgds-table-cell>22 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="warning">Due soon</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell><a href="#product" class="sgds:text-link-default sgds:underline">Accept the sprint 6 review</a></sgds-table-cell>
+              <sgds-table-cell>Grant eligibility checker</sgds-table-cell>
+              <sgds-table-cell>23 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="primary">To do</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell><a href="#requests" class="sgds:text-link-default sgds:underline">Finish your draft request</a></sgds-table-cell>
+              <sgds-table-cell>Staff onboarding workflow</sgds-table-cell>
+              <sgds-table-cell>8 Jan 2027</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="neutral">Draft</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Updates</h2>
+          <ul class="sgds:list-disc sgds:pl-layout-sm sgds:text-body-md sgds:text-body-default sgds:flex sgds:flex-col sgds:gap-component-sm">
+            <li><strong>15 Dec 2026:</strong> New reusable module for document upload is now in the low-code library.</li>
+            <li><strong>10 Dec 2026:</strong> The AI governance checklist was updated. Use the new version for all reviews from 1 January 2027.</li>
+            <li><strong>2 Dec 2026:</strong> Sprint review templates now include an accessibility check.</li>
+          </ul>
+        </section>
+
+        <!-- ============================== NEW REQUEST (transactional) ============================== -->
+        <section id="view-new" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+
+              <!-- Prerequisites (DSS TX-2) -->
+              <div id="new-start">
+                <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Tell us about a business need you want to solve with a digital product. We review every request and help you choose the right way to build it. It takes about 10 minutes, and you can save a draft.</p>
+                <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-sm">Before you start</h2>
+                <p class="sgds:text-body-md sgds:text-body-default sgds:mb-component-sm">You will need:</p>
+                <ul class="sgds:list-disc sgds:pl-layout-sm sgds:text-body-md sgds:text-body-default sgds:mb-layout-sm">
+                  <li>a short description of the problem and who has it</li>
+                  <li>a rough idea of how many people will use the product</li>
+                  <li>the highest security classification of the data it will hold</li>
+                  <li>your director's name, as the business sponsor</li>
+                </ul>
+                <sgds-alert show variant="info" outlined title="Not sure which approach fits?">
+                  That is fine. Choose "Not sure, help me decide" and a delivery lead will talk it through with you.
+                </sgds-alert>
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-sm">
+                  <sgds-button id="btn-start" size="lg" ariaLabel="Start request">Start request</sgds-button>
+                </div>
+              </div>
+
+              <!-- Form steps -->
+              <div id="new-form" class="sgds:hidden" hidden>
+                <sgds-stepper id="stepper" activeStep="0" class="sgds:mb-layout-sm">
+                  <sgds-step stepHeader="The need"></sgds-step>
+                  <sgds-step stepHeader="Approach"></sgds-step>
+                  <sgds-step stepHeader="Data and risk"></sgds-step>
+                  <sgds-step stepHeader="Check your answers"></sgds-step>
+                </sgds-stepper>
+                <p id="step-status" class="sgds:text-body-md sgds:text-body-subtle sgds:mb-component-sm" role="status" aria-live="polite">Step 1 of 4: The need</p>
+
+                <div id="error-summary" class="sgds:hidden sgds:mb-layout-xs" hidden tabindex="-1">
+                  <sgds-alert show variant="danger" outlined title="Check these fields">
+                    <ul id="error-list" class="sgds:list-disc sgds:pl-layout-sm"></ul>
+                  </sgds-alert>
+                </div>
+                <div id="draft-notice" class="sgds:hidden sgds:mb-layout-xs" hidden role="status" aria-live="polite">
+                  <sgds-alert show variant="success" outlined title="Draft saved">
+                    Your draft is saved until 18 January 2027. Find it under My requests.
+                  </sgds-alert>
+                </div>
+
+                <form id="req-form" action="#" method="post">
+                  <!-- Step 1 -->
+                  <fieldset id="step-0" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0">
+                    <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">The need</legend>
+                    <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-input id="f-name" name="productName" label="Working name for the product" hintText="A short name your team will recognise, for example Grant eligibility checker" placeholder="" autocomplete="off" maxlength="60" required hasFeedback="both" invalidFeedback="Enter a working name for the product"></sgds-input>
+                      <sgds-textarea id="f-problem" name="problem" label="What problem are you trying to solve?" hintText="Who has the problem, what happens today, and why it matters. Up to 1,000 characters." placeholder="" rows="5" maxlength="1000" spellcheck required hasFeedback="both" invalidFeedback="Describe the problem you want to solve"></sgds-textarea>
+                      <sgds-checkbox-group id="f-users" name="users" label="Who will use it?" hintText="Select all that apply" required hasFeedback invalidFeedback="Select at least one group of users">
+                        <sgds-checkbox value="public">Members of the public</sgds-checkbox>
+                        <sgds-checkbox value="business">Businesses</sgds-checkbox>
+                        <sgds-checkbox value="officers">Public officers</sgds-checkbox>
+                      </sgds-checkbox-group>
+                      <sgds-select id="f-scale" name="scale" label="How many people will use it each year?" placeholder="Select a range" required hasFeedback invalidFeedback="Select how many people will use it">
+                        <sgds-select-option value="Fewer than 1,000">Fewer than 1,000</sgds-select-option>
+                        <sgds-select-option value="1,000 to 100,000">1,000 to 100,000</sgds-select-option>
+                        <sgds-select-option value="100,000 to 1 million">100,000 to 1 million</sgds-select-option>
+                        <sgds-select-option value="More than 1 million">More than 1 million</sgds-select-option>
+                      </sgds-select>
+                      <sgds-select id="f-launch" name="launch" label="When do you need it?" hintText="We use this to plan teams, not to commit to a date" placeholder="Select a quarter" required hasFeedback invalidFeedback="Select when you need it">
+                        <sgds-select-option value="Jan to Mar 2027">Jan to Mar 2027</sgds-select-option>
+                        <sgds-select-option value="Apr to Jun 2027">Apr to Jun 2027</sgds-select-option>
+                        <sgds-select-option value="Jul to Sep 2027">Jul to Sep 2027</sgds-select-option>
+                        <sgds-select-option value="Later than Sep 2027">Later than Sep 2027</sgds-select-option>
+                      </sgds-select>
+                      <sgds-input id="f-sponsor" name="sponsor" label="Business sponsor" hintText="The director who owns the outcome, for example Lim Mei Ling" placeholder="" autocomplete="off" required hasFeedback="both" invalidFeedback="Enter the name of your business sponsor"></sgds-input>
+                    </div>
+                  </fieldset>
+
+                  <!-- Step 2 -->
+                  <fieldset id="step-1" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0 sgds:hidden" hidden>
+                    <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Approach</legend>
+                    <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-radio-group id="f-approach" name="approach" label="How do you think it should be built?" hintText="A delivery lead confirms the approach with you after review" required hasFeedback invalidFeedback="Select an approach, or choose Not sure">
+                        <sgds-radio value="agile">Agile team, custom build: for complex or high-volume services</sgds-radio>
+                        <sgds-radio value="lowcode">Low-code on OutSystems ODC: for forms, workflows, and case management</sgds-radio>
+                        <sgds-radio value="ai">AI-enabled product: uses AI to summarise, classify, search, or predict</sgds-radio>
+                        <sgds-radio value="unsure">Not sure, help me decide</sgds-radio>
+                      </sgds-radio-group>
+
+                      <div id="ai-fields" class="sgds:hidden sgds:flex-col sgds:gap-layout-xs sgds:border-l-4 sgds:border-default sgds:pl-layout-xs" hidden>
+                        <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">About the AI</h2>
+                        <sgds-select id="f-ai-type" name="aiType" label="What will the AI do?" placeholder="Select what the AI does" hasFeedback invalidFeedback="Select what the AI will do">
+                          <sgds-select-option value="Summarise or draft text">Summarise or draft text</sgds-select-option>
+                          <sgds-select-option value="Classify or route cases">Classify or route cases</sgds-select-option>
+                          <sgds-select-option value="Search and answer questions">Search and answer questions</sgds-select-option>
+                          <sgds-select-option value="Predict or score">Predict or score</sgds-select-option>
+                        </sgds-select>
+                        <sgds-radio-group id="f-ai-decision" name="aiDecision" label="Will the AI make or change decisions about people?" hintText="For example, approving a grant or deciding who gets inspected" hasFeedback invalidFeedback="Select yes or no">
+                          <sgds-radio value="no">No, a person makes every decision</sgds-radio>
+                          <sgds-radio value="assist">It suggests, and a person decides</sgds-radio>
+                          <sgds-radio value="yes">Yes, it decides on its own</sgds-radio>
+                        </sgds-radio-group>
+                      </div>
+
+                      <sgds-radio-group id="f-funding" name="funding" label="Is funding approved?" required hasFeedback invalidFeedback="Select whether funding is approved">
+                        <sgds-radio value="yes">Yes</sgds-radio>
+                        <sgds-radio value="pending">Not yet, it is being requested</sgds-radio>
+                        <sgds-radio value="no">No</sgds-radio>
+                      </sgds-radio-group>
+                    </div>
+                  </fieldset>
+
+                  <!-- Step 3 -->
+                  <fieldset id="step-2" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0 sgds:hidden" hidden>
+                    <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Data and risk</legend>
+                    <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-select id="f-class" name="classification" label="Highest security classification of the data" hintText="If you are not sure, ask your data protection officer" placeholder="Select a classification" required hasFeedback invalidFeedback="Select the highest security classification">
+                        <sgds-select-option value="Official (Open)">Official (Open)</sgds-select-option>
+                        <sgds-select-option value="Official (Closed)">Official (Closed)</sgds-select-option>
+                        <sgds-select-option value="Restricted">Restricted</sgds-select-option>
+                        <sgds-select-option value="Confidential">Confidential</sgds-select-option>
+                      </sgds-select>
+                      <sgds-radio-group id="f-personal" name="personalData" label="Will it collect or use personal data?" hintText="For example, names, NRIC numbers, contact details, or financial information" required hasFeedback invalidFeedback="Select yes or no">
+                        <sgds-radio value="yes">Yes</sgds-radio>
+                        <sgds-radio value="no">No</sgds-radio>
+                      </sgds-radio-group>
+                      <sgds-radio-group id="f-integrations" name="integrations" label="Does it need to connect to other government systems?" hintText="For example, Singpass, a payment gateway, or an agency case system" required hasFeedback invalidFeedback="Select yes, no, or not sure">
+                        <sgds-radio value="yes">Yes</sgds-radio>
+                        <sgds-radio value="no">No</sgds-radio>
+                        <sgds-radio value="unsure">Not sure</sgds-radio>
+                      </sgds-radio-group>
+                      <sgds-textarea id="f-notes" name="notes" label="Anything else we should know? (optional)" hintText="For example, a policy deadline or a system that is being retired" placeholder="" rows="3" maxlength="500" spellcheck></sgds-textarea>
+                    </div>
+                  </fieldset>
+
+                  <!-- Step 4: Review (WCAG 3.3.4) -->
+                  <fieldset id="step-3" class="step sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0 sgds:hidden" hidden>
+                    <legend class="sgds:text-heading-lg sgds:font-semibold sgds:text-heading-default sgds:mb-component-xs">Check your answers</legend>
+                    <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">Check everything is correct before you submit. You can change any answer.</p>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-sm">
+                      <div>
+                        <div class="sgds:flex sgds:justify-between sgds:items-center sgds:mb-component-xs">
+                          <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">The need</h2>
+                          <sgds-button variant="ghost" class="js-edit" data-step="0" ariaLabel="Change the need">Change</sgds-button>
+                        </div>
+                        <sgds-description-list-group bordered id="review-0"></sgds-description-list-group>
+                      </div>
+                      <div>
+                        <div class="sgds:flex sgds:justify-between sgds:items-center sgds:mb-component-xs">
+                          <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">Approach</h2>
+                          <sgds-button variant="ghost" class="js-edit" data-step="1" ariaLabel="Change the approach">Change</sgds-button>
+                        </div>
+                        <sgds-description-list-group bordered id="review-1"></sgds-description-list-group>
+                      </div>
+                      <div>
+                        <div class="sgds:flex sgds:justify-between sgds:items-center sgds:mb-component-xs">
+                          <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default">Data and risk</h2>
+                          <sgds-button variant="ghost" class="js-edit" data-step="2" ariaLabel="Change data and risk">Change</sgds-button>
+                        </div>
+                        <sgds-description-list-group bordered id="review-2"></sgds-description-list-group>
+                      </div>
+                      <sgds-checkbox id="f-declare" name="declare" value="yes" hasDefaultSlot required hasFeedback invalidFeedback="Confirm the information is correct to submit">I confirm the information is correct to the best of my knowledge.</sgds-checkbox>
+                    </div>
+                  </fieldset>
+
+                  <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-sm sgds:items-center">
+                    <sgds-button id="btn-next" size="lg" ariaLabel="Continue">Continue</sgds-button>
+                    <sgds-button id="btn-draft" variant="outline" size="lg" ariaLabel="Save draft">Save draft</sgds-button>
+                    <sgds-button id="btn-back" variant="ghost" size="lg" ariaLabel="Back to start">Back to start</sgds-button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Success (DSS TX-9/10/12) -->
+              <div id="new-done" class="sgds:hidden" hidden>
+                <sgds-alert show variant="success" outlined title="We have your request">
+                  Your reference number is <strong>DDH-2026-0158</strong>. We have also emailed it to you.
+                </sgds-alert>
+                <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-sm">What happens next</h2>
+                <ol class="sgds:list-decimal sgds:pl-layout-sm sgds:text-body-md sgds:text-body-default sgds:flex sgds:flex-col sgds:gap-component-sm sgds:mb-layout-sm">
+                  <li>A delivery lead reviews your request within X working days (placeholder: agency to confirm).</li>
+                  <li>They meet you to confirm the approach: Agile, low-code or AI.</li>
+                  <li>If the product uses AI or personal data, we start the risk assessments with you.</li>
+                  <li>Once approved, we form the team and plan the first sprint.</li>
+                </ol>
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                  <sgds-button href="#requests" ariaLabel="View my requests">View my requests</sgds-button>
+                  <sgds-button href="#home" variant="outline" ariaLabel="Back to home">Back to home</sgds-button>
+                </div>
+              </div>
+
+              <!-- Failure (DSS TX-13) -->
+              <div id="new-fail" class="sgds:hidden" hidden>
+                <sgds-alert show variant="danger" outlined title="Your request was not sent">
+                  Something went wrong on our side. Your answers are saved as a draft, so you do not need to start again.
+                </sgds-alert>
+                <p class="sgds:text-body-md sgds:text-body-default sgds:mt-layout-sm sgds:mb-layout-sm">Try again in a few minutes. If it still does not work, contact the IT service desk and quote error code DDH-503.</p>
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                  <sgds-button id="btn-retry" ariaLabel="Try again">Try again</sgds-button>
+                  <sgds-button href="#help" variant="outline" ariaLabel="Contact the IT service desk">Contact the IT service desk</sgds-button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== MY REQUESTS ============================== -->
+        <section id="view-requests" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Track requests you have submitted and finish drafts. Drafts are kept for 30 days.</p>
+          <div class="sgds:mb-layout-sm">
+            <sgds-button href="#new" ariaLabel="Start a new request">Start a new request</sgds-button>
+          </div>
+          <sgds-table responsive="md" headerBackground>
+            <sgds-table-row>
+              <sgds-table-head>Reference</sgds-table-head>
+              <sgds-table-head>Product</sgds-table-head>
+              <sgds-table-head>Approach</sgds-table-head>
+              <sgds-table-head>Last updated</sgds-table-head>
+              <sgds-table-head>Status</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Not yet assigned</sgds-table-cell>
+              <sgds-table-cell><a href="#new" class="sgds:text-link-default sgds:underline">Staff onboarding workflow</a></sgds-table-cell>
+              <sgds-table-cell>Low-code</sgds-table-cell>
+              <sgds-table-cell>9 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="neutral">Draft</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>DDH-2026-0141</sgds-table-cell>
+              <sgds-table-cell>Case triage assistant</sgds-table-cell>
+              <sgds-table-cell>AI</sgds-table-cell>
+              <sgds-table-cell>12 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="warning">In risk review</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>DDH-2026-0097</sgds-table-cell>
+              <sgds-table-cell><a href="#product" class="sgds:text-link-default sgds:underline">Grant eligibility checker</a></sgds-table-cell>
+              <sgds-table-cell>Low-code</sgds-table-cell>
+              <sgds-table-cell>3 Aug 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">Approved</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>DDH-2026-0063</sgds-table-cell>
+              <sgds-table-cell>Shared printer booking</sgds-table-cell>
+              <sgds-table-cell>Low-code</sgds-table-cell>
+              <sgds-table-cell>14 May 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="danger" outlined>Not approved: an existing product meets the need</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+        </section>
+
+        <!-- ============================== PORTFOLIO ============================== -->
+        <section id="view-portfolio" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Every product the department builds or runs, how it is built, and where it is in its life cycle. Check here before you request something new.</p>
+
+          <div class="sgds-grid sgds:mb-component-md">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-6">
+              <sgds-input id="flt-q" type="search" name="q" label="Search products" hintText="Search by name or owning division" placeholder="" autocomplete="off"></sgds-input>
+            </div>
+            <div class="sgds-col-2 sgds-col-sm-4 sgds-col-lg-3">
+              <sgds-select id="flt-approach" name="fApproach" label="Approach" placeholder="All approaches">
+                <sgds-select-option value="">All approaches</sgds-select-option>
+                <sgds-select-option value="Agile">Agile</sgds-select-option>
+                <sgds-select-option value="Low-code">Low-code</sgds-select-option>
+                <sgds-select-option value="AI">AI</sgds-select-option>
+              </sgds-select>
+            </div>
+            <div class="sgds-col-2 sgds-col-sm-4 sgds-col-lg-3">
+              <sgds-select id="flt-stage" name="fStage" label="Stage" placeholder="All stages">
+                <sgds-select-option value="">All stages</sgds-select-option>
+                <sgds-select-option value="Discovery">Discovery</sgds-select-option>
+                <sgds-select-option value="In delivery">In delivery</sgds-select-option>
+                <sgds-select-option value="Pilot">Pilot</sgds-select-option>
+                <sgds-select-option value="Live">Live</sgds-select-option>
+              </sgds-select>
+            </div>
+          </div>
+          <p id="result-count" class="sgds:text-body-md sgds:text-body-subtle sgds:mb-component-md" role="status" aria-live="polite">Showing 8 products</p>
+
+          <sgds-table id="portfolio-table" responsive="md" headerBackground>
+            <sgds-table-row>
+              <sgds-table-head>Product</sgds-table-head>
+              <sgds-table-head>Division</sgds-table-head>
+              <sgds-table-head>Approach</sgds-table-head>
+              <sgds-table-head>Stage</sgds-table-head>
+              <sgds-table-head>Product owner</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="Low-code" data-stage="In delivery">
+              <sgds-table-cell><a href="#product" class="sgds:text-link-default sgds:underline">Grant eligibility checker</a></sgds-table-cell>
+              <sgds-table-cell>Grants</sgds-table-cell>
+              <sgds-table-cell>Low-code</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="primary">In delivery</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Tan Ah Kow</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="AI" data-stage="Pilot">
+              <sgds-table-cell>Case triage assistant</sgds-table-cell>
+              <sgds-table-cell>Grants</sgds-table-cell>
+              <sgds-table-cell>AI</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="purple">Pilot</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Tan Ah Kow</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="Agile" data-stage="In delivery">
+              <sgds-table-cell>Licence renewal service</sgds-table-cell>
+              <sgds-table-cell>Licensing</sgds-table-cell>
+              <sgds-table-cell>Agile</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="primary">In delivery</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Nur Aisyah binte Rahman</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="Low-code" data-stage="Live">
+              <sgds-table-cell>Meeting room booking</sgds-table-cell>
+              <sgds-table-cell>Corporate Services</sgds-table-cell>
+              <sgds-table-cell>Low-code</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">Live</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Rajesh Kumar</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="AI" data-stage="Discovery">
+              <sgds-table-cell>Policy search assistant</sgds-table-cell>
+              <sgds-table-cell>Policy</sgds-table-cell>
+              <sgds-table-cell>AI</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="neutral">Discovery</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Chen Wei Ming</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="Low-code" data-stage="Discovery">
+              <sgds-table-cell>Staff onboarding workflow</sgds-table-cell>
+              <sgds-table-cell>Human Resources</sgds-table-cell>
+              <sgds-table-cell>Low-code</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="neutral">Discovery</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Tan Ah Kow</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="AI" data-stage="Live">
+              <sgds-table-cell>Feedback theme analyser</sgds-table-cell>
+              <sgds-table-cell>Service Quality</sgds-table-cell>
+              <sgds-table-cell>AI</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">Live</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>Siti Nurhaliza</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row class="js-prod" data-approach="Agile" data-stage="Live">
+              <sgds-table-cell>Inspection scheduling</sgds-table-cell>
+              <sgds-table-cell>Enforcement</sgds-table-cell>
+              <sgds-table-cell>Agile</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">Live</sgds-badge></sgds-table-cell>
+              <sgds-table-cell>David Lee</sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+
+          <!-- Empty state: no results -->
+          <div id="portfolio-empty" class="sgds:hidden sgds:mt-layout-sm" hidden>
+            <sgds-card tinted hideBorder>
+              <sgds-icon slot="icon" name="search" size="lg"></sgds-icon>
+              <span slot="title">No products match your search</span>
+              <span slot="description">Try another word, or clear the filters. If nothing like it exists yet, you can request a new product.</span>
+              <div slot="footer" class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                <sgds-button id="btn-clear" variant="outline" ariaLabel="Clear filters">Clear filters</sgds-button>
+                <sgds-button href="#new" variant="ghost" ariaLabel="Request a new product">Request a new product</sgds-button>
+              </div>
+            </sgds-card>
+          </div>
+        </section>
+
+        <!-- ============================== PRODUCT DETAIL ============================== -->
+        <section id="view-product" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <sgds-breadcrumb ariaLabel="Breadcrumb" class="sgds:mb-component-md">
+            <sgds-breadcrumb-item><a href="#portfolio">Product portfolio</a></sgds-breadcrumb-item>
+            <sgds-breadcrumb-item><a href="#product">Grant eligibility checker</a></sgds-breadcrumb-item>
+          </sgds-breadcrumb>
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-component-sm sgds:mb-component-md">
+            <sgds-badge variant="primary">In delivery</sgds-badge>
+            <sgds-badge variant="neutral" outlined>Low-code on ODC</sgds-badge>
+            <sgds-badge variant="neutral" outlined>Restricted data</sgds-badge>
+          </div>
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Helps businesses check in two minutes whether they qualify for a grant, before they apply.</p>
+
+          <sgds-tab-group density="compact">
+            <sgds-tab slot="nav" density="compact" panel="overview" active ariaLabel="About">About</sgds-tab>
+            <sgds-tab slot="nav" density="compact" panel="delivery" ariaLabel="Delivery">Delivery</sgds-tab>
+            <sgds-tab slot="nav" density="compact" panel="compliance" ariaLabel="Compliance">Compliance</sgds-tab>
+            <sgds-tab slot="nav" density="compact" panel="team" ariaLabel="Team">Team</sgds-tab>
+
+            <sgds-tab-panel name="overview">
+              <div class="sgds:pt-layout-xs">
+                <sgds-description-list-group bordered>
+                  <sgds-description-list>Reference<span slot="data">DDH-2026-0097</span></sgds-description-list>
+                  <sgds-description-list>Product owner<span slot="data">Tan Ah Kow, Grants Division</span></sgds-description-list>
+                  <sgds-description-list>Business sponsor<span slot="data">Lim Mei Ling, Director, Grants</span></sgds-description-list>
+                  <sgds-description-list>Platform<span slot="data">OutSystems Developer Cloud (ODC), with the SGDS-ODC library</span></sgds-description-list>
+                  <sgds-description-list>Expected users<span slot="data">100,000 to 1 million a year</span></sgds-description-list>
+                  <sgds-description-list>Target launch<span slot="data">Apr to Jun 2027</span></sgds-description-list>
+                </sgds-description-list-group>
+              </div>
+            </sgds-tab-panel>
+
+            <sgds-tab-panel name="delivery">
+              <div class="sgds:pt-layout-xs">
+                <h2 class="sgds:text-heading-sm sgds:font-semibold sgds:text-heading-default sgds:mb-component-sm">Sprint 6 of 10</h2>
+                <sgds-progress-bar value="60" ariamin="0" ariamax="100" arialabel="Delivery progress: sprint 6 of 10" label="60%" class="sgds:mb-layout-xs"></sgds-progress-bar>
+                <sgds-table responsive="md" headerBackground>
+                  <sgds-table-row>
+                    <sgds-table-head>Sprint</sgds-table-head>
+                    <sgds-table-head>Dates</sgds-table-head>
+                    <sgds-table-head>Goal</sgds-table-head>
+                    <sgds-table-head>Result</sgds-table-head>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>6</sgds-table-cell>
+                    <sgds-table-cell>8 to 19 Dec 2026</sgds-table-cell>
+                    <sgds-table-cell>Show the result and next steps clearly</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="warning">Review due 23 Dec</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>5</sgds-table-cell>
+                    <sgds-table-cell>24 Nov to 5 Dec 2026</sgds-table-cell>
+                    <sgds-table-cell>Ask only the questions that decide eligibility</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="success">Goal met</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>4</sgds-table-cell>
+                    <sgds-table-cell>10 to 21 Nov 2026</sgds-table-cell>
+                    <sgds-table-cell>Sign in with Corppass</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="warning">Partly met</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                </sgds-table>
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-xs">
+                  <sgds-button id="btn-accept" ariaLabel="Accept sprint 6 review">Accept sprint 6 review</sgds-button>
+                </div>
+                <p id="accept-status" class="sgds:text-body-md sgds:text-body-default sgds:mt-component-sm" role="status" aria-live="polite"></p>
+              </div>
+            </sgds-tab-panel>
+
+            <sgds-tab-panel name="compliance">
+              <div class="sgds:pt-layout-xs">
+                <p class="sgds:text-body-md sgds:text-body-default sgds:mb-component-md">Each gate must pass before the product goes live.</p>
+                <sgds-table responsive="md" headerBackground>
+                  <sgds-table-row>
+                    <sgds-table-head>Gate</sgds-table-head>
+                    <sgds-table-head>Reviewer</sgds-table-head>
+                    <sgds-table-head>Status</sgds-table-head>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>Architecture review</sgds-table-cell>
+                    <sgds-table-cell>Enterprise Architecture</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="success">Passed 2 Sep 2026</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>IM8 security risk assessment</sgds-table-cell>
+                    <sgds-table-cell>IT Security</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="success">Passed 30 Sep 2026</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>Data protection impact assessment</sgds-table-cell>
+                    <sgds-table-cell>Data Protection Office</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="warning">In review</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>Accessibility and Digital Service Standards check</sgds-table-cell>
+                    <sgds-table-cell>Design and Research</sgds-table-cell>
+                    <sgds-table-cell><sgds-badge variant="neutral">Not started</sgds-badge></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>AI risk assessment</sgds-table-cell>
+                    <sgds-table-cell>AI Governance</sgds-table-cell>
+                    <sgds-table-cell>Not needed: this product does not use AI</sgds-table-cell>
+                  </sgds-table-row>
+                </sgds-table>
+              </div>
+            </sgds-tab-panel>
+
+            <sgds-tab-panel name="team">
+              <div class="sgds:pt-layout-xs">
+                <sgds-description-list-group bordered>
+                  <sgds-description-list>Product owner<span slot="data">Tan Ah Kow</span></sgds-description-list>
+                  <sgds-description-list>Delivery lead<span slot="data">Priya Nair</span></sgds-description-list>
+                  <sgds-description-list>Low-code developers<span slot="data">Ong Jia Hui, Muhammad Faris</span></sgds-description-list>
+                  <sgds-description-list>Designer<span slot="data">Grace Teo</span></sgds-description-list>
+                  <sgds-description-list>Vendor<span slot="data">Vendor name (placeholder)</span></sgds-description-list>
+                </sgds-description-list-group>
+              </div>
+            </sgds-tab-panel>
+          </sgds-tab-group>
+        </section>
+
+        <!-- ============================== AGILE ============================== -->
+        <section id="view-agile" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">See how every Agile team is doing this sprint, and find the playbook, templates, and ceremonies your team should follow.</p>
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Teams this sprint</h2>
+          <sgds-table responsive="md" headerBackground class="sgds:mb-layout-md">
+            <sgds-table-row>
+              <sgds-table-head>Team</sgds-table-head>
+              <sgds-table-head>Product</sgds-table-head>
+              <sgds-table-head>Sprint</sgds-table-head>
+              <sgds-table-head>Ends</sgds-table-head>
+              <sgds-table-head>Health</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Team Kopi</sgds-table-cell>
+              <sgds-table-cell>Licence renewal service</sgds-table-cell>
+              <sgds-table-cell>14</sgds-table-cell>
+              <sgds-table-cell>19 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">On track</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Team Grants</sgds-table-cell>
+              <sgds-table-cell>Grant eligibility checker</sgds-table-cell>
+              <sgds-table-cell>6</sgds-table-cell>
+              <sgds-table-cell>19 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="warning">At risk: waiting for data protection review</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Team Triage</sgds-table-cell>
+              <sgds-table-cell>Case triage assistant</sgds-table-cell>
+              <sgds-table-cell>3</sgds-table-cell>
+              <sgds-table-cell>2 Jan 2027</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">On track</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">How we work</h2>
+          <sgds-accordion>
+            <sgds-accordion-item ariaLabel="Sprints and ceremonies">
+              <div slot="header">Sprints and ceremonies</div>
+              <div slot="content">Sprints last two weeks. Each sprint has planning, daily stand-ups, a review with the product owner, and a retrospective. The product owner accepts or rejects the sprint review in this portal.</div>
+            </sgds-accordion-item>
+            <sgds-accordion-item ariaLabel="Definition of done">
+              <div slot="header">Definition of done</div>
+              <div slot="content">A story is done when it is tested, passes the accessibility and security checks, is reviewed by a second developer, and is deployed to the test environment.</div>
+            </sgds-accordion-item>
+            <sgds-accordion-item ariaLabel="Templates">
+              <div slot="header">Templates</div>
+              <div slot="content">Product vision, user story, sprint review, and retrospective templates are in <a href="#guides" class="sgds:text-link-default sgds:underline">Guides and standards</a>.</div>
+            </sgds-accordion-item>
+          </sgds-accordion>
+        </section>
+
+        <!-- ============================== LOW-CODE ============================== -->
+        <section id="view-lowcode" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Build forms, workflows, and case management apps on OutSystems Developer Cloud (ODC). Reuse approved modules first, and follow the platform guardrails.</p>
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mb-layout-md">
+            <sgds-button href="#new" ariaLabel="Request a low-code app">Request a low-code app</sgds-button>
+            <sgds-button href="#env" variant="outline" ariaLabel="Request an ODC environment">Request an ODC environment</sgds-button>
+          </div>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Reusable modules</h2>
+          <div class="sgds-grid sgds:mb-layout-md">
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4">
+              <sgds-card>
+                <sgds-icon slot="icon" name="login" size="lg"></sgds-icon>
+                <span slot="title">Sign-in</span>
+                <span slot="description">Singpass, Corppass, and staff sign-in, with session timeout built in.</span>
+                <sgds-badge slot="lower" variant="success">Approved</sgds-badge>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4">
+              <sgds-card>
+                <sgds-icon slot="icon" name="upload" size="lg"></sgds-icon>
+                <span slot="title">Document upload</span>
+                <span slot="description">Upload with file type and size checks and malware scanning.</span>
+                <sgds-badge slot="lower" variant="success">Approved</sgds-badge>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4">
+              <sgds-card>
+                <sgds-icon slot="icon" name="bell" size="lg"></sgds-icon>
+                <span slot="title">Notifications</span>
+                <span slot="description">Email and SMS notifications from approved government senders.</span>
+                <sgds-badge slot="lower" variant="warning">In review</sgds-badge>
+              </sgds-card>
+            </div>
+          </div>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Low-code apps</h2>
+          <sgds-table responsive="md" headerBackground class="sgds:mb-layout-md">
+            <sgds-table-row>
+              <sgds-table-head>App</sgds-table-head>
+              <sgds-table-head>Environment</sgds-table-head>
+              <sgds-table-head>Last deployed</sgds-table-head>
+              <sgds-table-head>Status</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell><a href="#product" class="sgds:text-link-default sgds:underline">Grant eligibility checker</a></sgds-table-cell>
+              <sgds-table-cell>Test</sgds-table-cell>
+              <sgds-table-cell>17 Dec 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="primary">In delivery</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Meeting room booking</sgds-table-cell>
+              <sgds-table-cell>Production</sgds-table-cell>
+              <sgds-table-cell>28 Nov 2026</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">Live</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Staff onboarding workflow</sgds-table-cell>
+              <sgds-table-cell>Not set up</sgds-table-cell>
+              <sgds-table-cell>Not deployed yet</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="neutral">Discovery</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Platform guardrails</h2>
+          <ul class="sgds:list-disc sgds:pl-layout-sm sgds:text-body-md sgds:text-body-default sgds:flex sgds:flex-col sgds:gap-component-sm">
+            <li>Use the SGDS-ODC library for every screen. Do not build your own buttons, inputs, or navigation.</li>
+            <li>Do not store Confidential data in a low-code app.</li>
+            <li>Every app needs a named product owner and goes through the same security gates as a custom build.</li>
+          </ul>
+        </section>
+
+        <!-- ============================== AI ============================== -->
+        <section id="view-ai" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Every use of AI in the department is registered here, with its risk level and who oversees it. This helps us use AI safely, fairly, and openly.</p>
+          <sgds-alert show variant="info" outlined title="Before you use AI with real data">
+            Register the use case and pass the AI risk assessment. Until then, use dummy data only.
+          </sgds-alert>
+          <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-sm sgds:mb-layout-md">
+            <sgds-button href="#new?approach=ai" ariaLabel="Register an AI use case">Register an AI use case</sgds-button>
+            <sgds-button href="#assess" variant="outline" ariaLabel="Start an AI risk assessment">Start an AI risk assessment</sgds-button>
+          </div>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">AI use case register</h2>
+          <sgds-table responsive="md" headerBackground class="sgds:mb-layout-md">
+            <sgds-table-row>
+              <sgds-table-head>Use case</sgds-table-head>
+              <sgds-table-head>What the AI does</sgds-table-head>
+              <sgds-table-head>Human oversight</sgds-table-head>
+              <sgds-table-head>Risk</sgds-table-head>
+              <sgds-table-head>Status</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Case triage assistant</sgds-table-cell>
+              <sgds-table-cell>Classifies incoming cases</sgds-table-cell>
+              <sgds-table-cell>It suggests, and an officer decides</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="danger" outlined>High</sgds-badge></sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="warning">In risk review</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Feedback theme analyser</sgds-table-cell>
+              <sgds-table-cell>Summarises public feedback</sgds-table-cell>
+              <sgds-table-cell>An officer checks each monthly report</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success" outlined>Low</sgds-badge></sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="success">Approved</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Policy search assistant</sgds-table-cell>
+              <sgds-table-cell>Answers questions from policy documents</sgds-table-cell>
+              <sgds-table-cell>Answers show their sources</sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="warning" outlined>Medium</sgds-badge></sgds-table-cell>
+              <sgds-table-cell><sgds-badge variant="neutral">Registered</sgds-badge></sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+
+          <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Approved AI tools</h2>
+          <p class="sgds:text-body-md sgds:text-body-default sgds:mb-component-md">Use only these tools for work, and only with data up to the classification shown. Tool names are placeholders for the agency to fill in.</p>
+          <sgds-table responsive="md" headerBackground>
+            <sgds-table-row>
+              <sgds-table-head>Tool</sgds-table-head>
+              <sgds-table-head>Use it for</sgds-table-head>
+              <sgds-table-head>Highest data allowed</sgds-table-head>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Chat assistant (placeholder)</sgds-table-cell>
+              <sgds-table-cell>Drafting, summarising, and research</sgds-table-cell>
+              <sgds-table-cell>Restricted</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Coding assistant (placeholder)</sgds-table-cell>
+              <sgds-table-cell>Writing and reviewing code</sgds-table-cell>
+              <sgds-table-cell>Official (Closed)</sgds-table-cell>
+            </sgds-table-row>
+            <sgds-table-row>
+              <sgds-table-cell>Transcription tool (placeholder)</sgds-table-cell>
+              <sgds-table-cell>Meeting notes</sgds-table-cell>
+              <sgds-table-cell>Restricted</sgds-table-cell>
+            </sgds-table-row>
+          </sgds-table>
+        </section>
+
+        <!-- ============================== APPROVALS ============================== -->
+        <section id="view-approvals" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Reviews and sign-offs assigned to you. You see this page because you are an AI Governance reviewer.</p>
+          <sgds-tab-group>
+            <sgds-tab slot="nav" panel="waiting" active ariaLabel="Waiting for you, 3 items">Waiting for you (3)</sgds-tab>
+            <sgds-tab slot="nav" panel="done" ariaLabel="Done">Done</sgds-tab>
+            <sgds-tab-panel name="waiting">
+              <div class="sgds:pt-layout-xs">
+                <sgds-table responsive="md" headerBackground>
+                  <sgds-table-row>
+                    <sgds-table-head>Review</sgds-table-head>
+                    <sgds-table-head>Product</sgds-table-head>
+                    <sgds-table-head>Requested by</sgds-table-head>
+                    <sgds-table-head>Due</sgds-table-head>
+                    <sgds-table-head>Action</sgds-table-head>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>AI risk assessment</sgds-table-cell>
+                    <sgds-table-cell>Case triage assistant</sgds-table-cell>
+                    <sgds-table-cell>Tan Ah Kow</sgds-table-cell>
+                    <sgds-table-cell>22 Dec 2026</sgds-table-cell>
+                    <sgds-table-cell><sgds-button variant="outline" size="sm" href="#review" ariaLabel="Review AI risk assessment for Case triage assistant">Review</sgds-button></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>AI use case registration</sgds-table-cell>
+                    <sgds-table-cell>Policy search assistant</sgds-table-cell>
+                    <sgds-table-cell>Chen Wei Ming</sgds-table-cell>
+                    <sgds-table-cell>5 Jan 2027</sgds-table-cell>
+                    <sgds-table-cell><sgds-button variant="outline" size="sm" href="#product" ariaLabel="Review AI use case registration for Policy search assistant">Review</sgds-button></sgds-table-cell>
+                  </sgds-table-row>
+                  <sgds-table-row>
+                    <sgds-table-cell>Annual AI review</sgds-table-cell>
+                    <sgds-table-cell>Feedback theme analyser</sgds-table-cell>
+                    <sgds-table-cell>Siti Nurhaliza</sgds-table-cell>
+                    <sgds-table-cell>15 Jan 2027</sgds-table-cell>
+                    <sgds-table-cell><sgds-button variant="outline" size="sm" href="#product" ariaLabel="Review annual AI review for Feedback theme analyser">Review</sgds-button></sgds-table-cell>
+                  </sgds-table-row>
+                </sgds-table>
+              </div>
+            </sgds-tab-panel>
+            <sgds-tab-panel name="done">
+              <div class="sgds:pt-layout-xs">
+                <p class="sgds:text-body-md sgds:text-body-default">You have not finished any reviews in the last 90 days. Reviews you complete will show here.</p>
+              </div>
+            </sgds-tab-panel>
+          </sgds-tab-group>
+        </section>
+
+        <!-- ============================== GUIDES ============================== -->
+        <section id="view-guides" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">The playbooks, standards, and templates every product team uses.</p>
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4 sgds:mb-layout-xs">
+              <sgds-card stretchedLink>
+                <span slot="subtitle">Agile</span>
+                <span slot="title">Agile delivery playbook</span>
+                <span slot="description">Roles, sprints, ceremonies, and the definition of done.</span>
+                <sgds-link slot="footer"><a href="#agile" aria-label="Open the Agile delivery playbook">Open playbook</a></sgds-link>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4 sgds:mb-layout-xs">
+              <sgds-card stretchedLink>
+                <span slot="subtitle">Low-code</span>
+                <span slot="title">Low-code guardrails</span>
+                <span slot="description">When to use ODC, what data it may hold, and how to reuse modules.</span>
+                <sgds-link slot="footer"><a href="#lowcode" aria-label="Open the low-code guardrails">Open guardrails</a></sgds-link>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4 sgds:mb-layout-xs">
+              <sgds-card stretchedLink>
+                <span slot="subtitle">AI</span>
+                <span slot="title">AI governance checklist</span>
+                <span slot="description">Risk levels, human oversight, and testing for fairness and accuracy.</span>
+                <sgds-link slot="footer"><a href="#ai" aria-label="Open the AI governance checklist">Open checklist</a></sgds-link>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4 sgds:mb-layout-xs">
+              <sgds-card>
+                <span slot="subtitle">Security</span>
+                <span slot="title">IM8 security checklist</span>
+                <span slot="description">The security controls each product must meet, by risk level. Link to be added by IT Security.</span>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4 sgds:mb-layout-xs">
+              <sgds-card>
+                <span slot="subtitle">Design</span>
+                <span slot="title">Design and accessibility standards</span>
+                <span slot="description">SGDS, the Digital Service Standards, and WCAG 2.2 AA. Link to be added by Design and Research.</span>
+              </sgds-card>
+            </div>
+            <div class="sgds-col-4 sgds-col-sm-4 sgds-col-lg-4 sgds:mb-layout-xs">
+              <sgds-card>
+                <span slot="subtitle">Learning</span>
+                <span slot="title">Training and communities</span>
+                <span slot="description">Courses and monthly meet-ups for product owners, developers, and AI practitioners.</span>
+              </sgds-card>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== HELP ============================== -->
+        <section id="view-help" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Get help with a request, a product, or the portal.</p>
+              <sgds-description-list-group bordered>
+                <sgds-description-list>IT service desk<span slot="data">6123 4567 (placeholder), Monday to Friday, 8:30am to 6pm</span></sgds-description-list>
+                <sgds-description-list>Email<span slot="data">servicedesk@agency.gov.sg (placeholder)</span></sgds-description-list>
+                <sgds-description-list>Delivery office hours<span slot="data">Every Wednesday, 2pm to 4pm, for advice on Agile, low-code or AI</span></sgds-description-list>
+              </sgds-description-list-group>
+              <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-md">Common questions</h2>
+              <sgds-accordion>
+                <sgds-accordion-item ariaLabel="How long does a request take to review?">
+                  <div slot="header">How long does a request take to review?</div>
+                  <div slot="content">A delivery lead reviews it within X working days (placeholder: agency to confirm). AI use cases and products with personal data need extra assessments.</div>
+                </sgds-accordion-item>
+                <sgds-accordion-item ariaLabel="Who can request a product?">
+                  <div slot="header">Who can request a product?</div>
+                  <div slot="content">Any officer can start a request. A director must be named as the business sponsor.</div>
+                </sgds-accordion-item>
+                <sgds-accordion-item ariaLabel="Can I try an AI tool before I register a use case?">
+                  <div slot="header">Can I try an AI tool before I register a use case?</div>
+                  <div slot="content">Yes, with an approved AI tool and dummy data only. Register the use case before you use real data.</div>
+                </sgds-accordion-item>
+              </sgds-accordion>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== AI RISK ASSESSMENT (product owner) ============================== -->
+        <section id="view-assess" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <div id="assess-form-wrap">
+                <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-component-md">For <strong>Case triage assistant</strong> (DDH-2026-0141). Your answers set the risk level and the checks the product needs before it uses real data. It takes about 15 minutes.</p>
+                <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+
+                <div id="assess-errors" class="sgds:hidden sgds:mb-layout-xs" hidden tabindex="-1">
+                  <sgds-alert show variant="danger" outlined title="Check these fields">
+                    <ul id="assess-error-list" class="sgds:list-disc sgds:pl-layout-sm"></ul>
+                  </sgds-alert>
+                </div>
+
+                <form id="assess-form" action="#" method="post" class="sgds:flex sgds:flex-col sgds:gap-layout-sm">
+                  <fieldset class="sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0">
+                    <legend class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">1. Purpose</legend>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-textarea id="a-purpose" name="purpose" label="What will the AI do, and for whom?" hintText="For example, sort incoming cases by topic so officers can pick them up faster" placeholder="" rows="4" maxlength="800" spellcheck required hasFeedback="both" invalidFeedback="Describe what the AI will do and for whom"></sgds-textarea>
+                      <sgds-radio-group id="a-impact" name="impact" label="If the AI gets it wrong, what is the worst that could happen to a person?" required hasFeedback invalidFeedback="Select the worst likely impact">
+                        <sgds-radio value="low">Small delay or inconvenience</sgds-radio>
+                        <sgds-radio value="medium">They miss out on a service or pay more than they should</sgds-radio>
+                        <sgds-radio value="high">It affects their safety, legal rights, or livelihood</sgds-radio>
+                      </sgds-radio-group>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0">
+                    <legend class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">2. Data</legend>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-checkbox-group id="a-data" name="data" label="What data will the AI use?" hintText="Select all that apply" required hasFeedback invalidFeedback="Select at least one type of data">
+                        <sgds-checkbox value="personal">Personal data, such as names or contact details</sgds-checkbox>
+                        <sgds-checkbox value="sensitive">Sensitive personal data, such as health or financial details</sgds-checkbox>
+                        <sgds-checkbox value="agency">Agency documents with no personal data</sgds-checkbox>
+                        <sgds-checkbox value="public">Public information only</sgds-checkbox>
+                      </sgds-checkbox-group>
+                      <sgds-radio-group id="a-tool" name="tool" label="Which tool or model will you use?" required hasFeedback invalidFeedback="Select the tool or model">
+                        <sgds-radio value="approved">An approved AI tool from the list</sgds-radio>
+                        <sgds-radio value="own">A model our team trains or hosts</sgds-radio>
+                        <sgds-radio value="vendor">A vendor's product, not yet approved</sgds-radio>
+                      </sgds-radio-group>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0">
+                    <legend class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">3. Human oversight</legend>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-radio-group id="a-oversight" name="oversight" label="Who makes the final decision?" required hasFeedback invalidFeedback="Select who makes the final decision">
+                        <sgds-radio value="human">An officer, who sees the AI's suggestion</sgds-radio>
+                        <sgds-radio value="sample">The AI, and officers check a sample</sgds-radio>
+                        <sgds-radio value="ai">The AI, with no routine checks</sgds-radio>
+                      </sgds-radio-group>
+                      <sgds-radio-group id="a-told" name="told" label="Will people be told that AI is used?" required hasFeedback invalidFeedback="Select yes or no">
+                        <sgds-radio value="yes">Yes</sgds-radio>
+                        <sgds-radio value="no">No</sgds-radio>
+                      </sgds-radio-group>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="sgds:border-0 sgds:p-0 sgds:m-0 sgds:min-w-0">
+                    <legend class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">4. Testing</legend>
+                    <div class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                      <sgds-input id="a-accuracy" name="accuracy" type="number" label="Accuracy in your latest test, as a percentage" hintText="For example, 92" placeholder="" min="0" max="100" required hasFeedback="both" invalidFeedback="Enter a number from 0 to 100"></sgds-input>
+                      <sgds-radio-group id="a-fair" name="fairness" label="Did you test whether results differ across groups of people?" hintText="For example, by age, gender, or race" required hasFeedback invalidFeedback="Select yes, no, or not yet">
+                        <sgds-radio value="yes">Yes, and the results were similar</sgds-radio>
+                        <sgds-radio value="diff">Yes, and we found differences</sgds-radio>
+                        <sgds-radio value="no">Not yet</sgds-radio>
+                      </sgds-radio-group>
+                      <sgds-file-upload id="a-report" name="testReport" label="Test report (optional)" hintText="PDF of up to 10 MB" accept=".pdf">Choose file</sgds-file-upload>
+                    </div>
+                  </fieldset>
+
+                  <sgds-alert id="risk-preview" show variant="info" outlined title="Risk level so far: not set" role="status" aria-live="polite">
+                    <span id="risk-preview-text">Answer the questions above to see the likely risk level. AI Governance confirms the final level.</span>
+                  </sgds-alert>
+
+                  <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                    <sgds-button id="btn-assess-submit" size="lg" ariaLabel="Submit for review">Submit for review</sgds-button>
+                    <sgds-button href="#ai" variant="ghost" size="lg" ariaLabel="Cancel and go back to AI use cases">Cancel</sgds-button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="assess-done" class="sgds:hidden" hidden>
+                <sgds-alert show variant="success" outlined title="Risk assessment sent for review">
+                  Your reference number is <strong>AIR-2026-0027</strong>. AI Governance will review it by 2 January 2027.
+                </sgds-alert>
+                <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-sm">What happens next</h2>
+                <ol class="sgds:list-decimal sgds:pl-layout-sm sgds:text-body-md sgds:text-body-default sgds:flex sgds:flex-col sgds:gap-component-sm sgds:mb-layout-sm">
+                  <li>A reviewer checks your answers and may ask questions.</li>
+                  <li>They approve it, approve it with conditions, or return it for changes.</li>
+                  <li>Until it is approved, use dummy data only.</li>
+                </ol>
+                <sgds-button href="#ai" ariaLabel="Back to AI use cases">Back to AI use cases</sgds-button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== REVIEWER DECISION ============================== -->
+        <section id="view-review" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <sgds-breadcrumb ariaLabel="Breadcrumb" class="sgds:mb-component-md">
+                <sgds-breadcrumb-item><a href="#approvals">Approvals</a></sgds-breadcrumb-item>
+                <sgds-breadcrumb-item><a href="#review">AIR-2026-0027</a></sgds-breadcrumb-item>
+              </sgds-breadcrumb>
+              <div id="review-form-wrap">
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-sm sgds:mb-component-md">
+                  <sgds-badge variant="danger" outlined>Likely risk: high</sgds-badge>
+                  <sgds-badge variant="warning">Due 22 Dec 2026</sgds-badge>
+                </div>
+                <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-xs">Case triage assistant, submitted by Tan Ah Kow on 15 December 2026.</p>
+
+                <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Answers</h2>
+                <sgds-description-list-group bordered class="sgds:mb-layout-sm">
+                  <sgds-description-list>What the AI does<span slot="data">Sorts incoming cases by topic so officers can pick them up faster</span></sgds-description-list>
+                  <sgds-description-list>Worst likely impact<span slot="data">They miss out on a service or pay more than they should</span></sgds-description-list>
+                  <sgds-description-list>Data used<span slot="data">Personal data, such as names or contact details</span></sgds-description-list>
+                  <sgds-description-list>Tool or model<span slot="data">An approved AI tool from the list</span></sgds-description-list>
+                  <sgds-description-list>Final decision<span slot="data">An officer, who sees the AI's suggestion</span></sgds-description-list>
+                  <sgds-description-list>People told AI is used<span slot="data">Yes</span></sgds-description-list>
+                  <sgds-description-list>Accuracy<span slot="data">88%</span></sgds-description-list>
+                  <sgds-description-list>Tested across groups<span slot="data">Yes, and we found differences</span></sgds-description-list>
+                  <sgds-description-list>Test report<span slot="data">triage-test-report-dec-2026.pdf (dummy file)</span></sgds-description-list>
+                </sgds-description-list-group>
+
+                <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-md">Your decision</h2>
+                <div id="review-errors" class="sgds:hidden sgds:mb-layout-xs" hidden tabindex="-1">
+                  <sgds-alert show variant="danger" outlined title="Check these fields">
+                    <ul id="review-error-list" class="sgds:list-disc sgds:pl-layout-sm"></ul>
+                  </sgds-alert>
+                </div>
+                <form id="review-form" action="#" method="post" class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                  <sgds-radio-group id="r-decision" name="decision" label="Decision" required hasFeedback invalidFeedback="Select a decision">
+                    <sgds-radio value="approve">Approve</sgds-radio>
+                    <sgds-radio value="conditions">Approve with conditions</sgds-radio>
+                    <sgds-radio value="return">Return for changes</sgds-radio>
+                  </sgds-radio-group>
+                  <sgds-select id="r-level" name="level" label="Confirmed risk level" placeholder="Select a risk level" required hasFeedback invalidFeedback="Select the confirmed risk level">
+                    <sgds-select-option value="Low">Low</sgds-select-option>
+                    <sgds-select-option value="Medium">Medium</sgds-select-option>
+                    <sgds-select-option value="High">High</sgds-select-option>
+                  </sgds-select>
+                  <sgds-textarea id="r-notes" name="notes" label="Conditions or changes needed (optional)" hintText="Required if you approve with conditions or return it. The product owner sees this." placeholder="" rows="4" maxlength="1000" spellcheck hasFeedback="both" invalidFeedback="Describe the conditions or changes needed"></sgds-textarea>
+                  <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-component-sm">
+                    <sgds-button id="btn-review-submit" size="lg" ariaLabel="Record decision">Record decision</sgds-button>
+                    <sgds-button href="#approvals" variant="ghost" size="lg" ariaLabel="Cancel and go back to approvals">Cancel</sgds-button>
+                  </div>
+                </form>
+              </div>
+
+              <div id="review-done" class="sgds:hidden" hidden>
+                <sgds-alert show variant="success" outlined title="Decision recorded">
+                  <span id="review-done-text">We have told Tan Ah Kow.</span>
+                </sgds-alert>
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-sm">
+                  <sgds-button href="#approvals" ariaLabel="Back to approvals">Back to approvals</sgds-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== ODC ENVIRONMENT REQUEST ============================== -->
+        <section id="view-env" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <div id="env-form-wrap">
+                <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-component-md">Ask for an OutSystems Developer Cloud (ODC) environment for an approved product. The platform team usually sets it up within X working days (placeholder: agency to confirm).</p>
+                <p class="sgds:text-body-md sgds:text-body-subtle sgds:mb-layout-xs">All fields are required unless marked (optional).</p>
+                <div id="env-errors" class="sgds:hidden sgds:mb-layout-xs" hidden tabindex="-1">
+                  <sgds-alert show variant="danger" outlined title="Check these fields">
+                    <ul id="env-error-list" class="sgds:list-disc sgds:pl-layout-sm"></ul>
+                  </sgds-alert>
+                </div>
+                <form id="env-form" action="#" method="post" class="sgds:flex sgds:flex-col sgds:gap-layout-xs">
+                  <sgds-select id="e-app" name="app" label="Product" hintText="Only approved low-code products are listed" placeholder="Select a product" required hasFeedback invalidFeedback="Select the product">
+                    <sgds-select-option value="Grant eligibility checker">Grant eligibility checker</sgds-select-option>
+                    <sgds-select-option value="Staff onboarding workflow">Staff onboarding workflow</sgds-select-option>
+                  </sgds-select>
+                  <sgds-radio-group id="e-type" name="envType" label="Which environment do you need?" required hasFeedback invalidFeedback="Select an environment">
+                    <sgds-radio value="dev">Development</sgds-radio>
+                    <sgds-radio value="test">Test</sgds-radio>
+                    <sgds-radio value="prod">Production</sgds-radio>
+                  </sgds-radio-group>
+                  <div id="env-prod-note" class="sgds:hidden" hidden>
+                    <sgds-alert show variant="warning" outlined title="Production needs passed gates">
+                      We set up production only after the IM8 security risk assessment, data protection impact assessment, and accessibility check have passed. Grant eligibility checker still has 2 gates to pass.
+                    </sgds-alert>
+                  </div>
+                  <sgds-datepicker id="e-date" name="neededBy" label="Needed by" hintText="For example, 15/01/2027. Allow at least 5 working days." minDate="2026-12-28T00:00:00.000Z" required hasFeedback invalidFeedback="Enter a date at least 5 working days from today"></sgds-datepicker>
+                  <sgds-input id="e-users" name="devs" type="number" label="Number of developers who need access" hintText="Each developer needs a staff account" placeholder="" min="1" max="30" required hasFeedback="both" invalidFeedback="Enter a number from 1 to 30"></sgds-input>
+                  <sgds-textarea id="e-notes" name="notes" label="Anything else the platform team should know? (optional)" hintText="For example, connections to other systems" placeholder="" rows="3" maxlength="500" spellcheck></sgds-textarea>
+                  <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-component-sm">
+                    <sgds-button id="btn-env-submit" size="lg" ariaLabel="Send request">Send request</sgds-button>
+                    <sgds-button href="#lowcode" variant="ghost" size="lg" ariaLabel="Cancel and go back to low-code apps">Cancel</sgds-button>
+                  </div>
+                </form>
+              </div>
+              <div id="env-done" class="sgds:hidden" hidden>
+                <sgds-alert show variant="success" outlined title="Environment requested">
+                  Your reference number is <strong>ENV-2026-0032</strong>. We will email you when the environment is ready.
+                </sgds-alert>
+                <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md sgds:mt-layout-sm">
+                  <sgds-button href="#lowcode" ariaLabel="Back to low-code apps">Back to low-code apps</sgds-button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== ACCESS DENIED ============================== -->
+        <section id="view-denied" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-component-md">Approvals are only for reviewers in AI Governance, IT Security, Enterprise Architecture, and the Data Protection Office.</p>
+              <p class="sgds:text-body-md sgds:text-body-default sgds:mb-layout-sm">If you need this access, ask your division's portal administrator to add the reviewer role to your account.</p>
+              <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                <sgds-button href="#home" ariaLabel="Go to home">Go to home</sgds-button>
+                <sgds-button href="#help" variant="outline" ariaLabel="Contact the IT service desk">Contact the IT service desk</sgds-button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== PAGE NOT FOUND ============================== -->
+        <section id="view-notfound" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-component-md">The page may have moved, or the address may be wrong.</p>
+              <p class="sgds:text-body-md sgds:text-body-default sgds:mb-layout-sm">Check the address, or use the menu to find what you need.</p>
+              <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                <sgds-button href="#home" ariaLabel="Go to home">Go to home</sgds-button>
+                <sgds-button href="#portfolio" variant="outline" ariaLabel="Search the product portfolio">Search the product portfolio</sgds-button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================== SERVICE ERROR ============================== -->
+        <section id="view-error" class="view sgds:hidden" hidden aria-labelledby="page-h1">
+          <div class="sgds-grid">
+            <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-8">
+              <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-component-md">Something went wrong on our side. Anything you saved is safe.</p>
+              <p class="sgds:text-body-md sgds:text-body-default sgds:mb-layout-sm">Try again in a few minutes. If it still does not work, contact the IT service desk and quote error code DDH-500.</p>
+              <div class="sgds:flex sgds:flex-wrap sgds:gap-component-md">
+                <sgds-button id="btn-error-retry" ariaLabel="Try again">Try again</sgds-button>
+                <sgds-button href="#help" variant="outline" ariaLabel="Contact the IT service desk">Contact the IT service desk</sgds-button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <sgds-footer tone="neutral" layout="sidebar"
+        contactHref="#help"
+        feedbackHref="/feedback"
+        faqHref="#help"
+        privacyHref="/privacy"
+        termsOfUseHref="/terms-of-use"
+        sitemapHref="/sitemap"
+      ></sgds-footer>
+    </div>
+  </div>
+</div>
+  <!-- Session timeout warning (SEC-6, WCAG 2.2.1) -->
+  <sgds-modal id="timeout-modal" noCloseButton>
+    <h2 slot="title" id="timeout-title">Do you need more time?</h2>
+    <span slot="description" id="timeout-desc">For your security, we will sign you out in two minutes because you have not done anything for a while. Anything you have saved is safe.</span>
+    <p id="timeout-count" class="sgds:text-body-lg sgds:font-semibold sgds:text-body-default" aria-hidden="true">Time left: 2:00</p>
+    <sgds-button slot="footer" id="btn-signout-now" variant="outline" href="it-portal-v2-signin.html" ariaLabel="Sign out now">Sign out now</sgds-button>
+    <sgds-button slot="footer" id="btn-stay" ariaLabel="Stay signed in">Stay signed in</sgds-button>
+    <sgds-button slot="footer" id="btn-signin-again" class="sgds:hidden" hidden href="it-portal-v2-signin.html" ariaLabel="Sign in again">Sign in again</sgds-button>
+  </sgds-modal>
+</body>
+</html>
