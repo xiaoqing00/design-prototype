@@ -1,0 +1,9 @@
+/* Theme override (SGDS S3.5): darker focus ring so it meets 3:1 on white (WCAG 1.4.11).
+   Default --sgds-blue-400 (#60AAF4) is 2.46:1 on white; --sgds-blue-600 is 5.34:1.
+   The dark footer keeps blue-400, which shows better on its dark ground. */
+:root {
+  --sgds-outline-focus: var(--sgds-border-width-2) solid var(--sgds-blue-600);
+}
+sgds-footer {
+  --sgds-outline-focus: var(--sgds-border-width-2) solid var(--sgds-blue-400);
+}
