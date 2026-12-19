@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in – Digital Delivery Hub – IT Department</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400;1,14..32,600;1,14..32,700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="it-portal-v5-signin.sgds.css" />
+  <link rel="stylesheet" href="it-portal-v5.theme.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@govtechsg/sgds-web-component@3.34.0"></script>
+
+  <!-- WOGAA analytics: add the agency's own WOGAA script here before launch. Do not invent an ID. -->
+</head>
+<body>
+  <sgds-masthead></sgds-masthead>
+  <a href="#main" class="sgds:sr-only sgds:focus:not-sr-only sgds:focus:block sgds:focus:p-component-md sgds:focus:bg-surface-default sgds:focus:text-link-default sgds:focus:underline">Skip to main content</a>
+
+  <sgds-mainnav>
+    <a slot="brand" href="it-portal-v5-signin.html"><img src="logo.svg" alt="IT Department, Digital Delivery Hub home" width="130" height="40" /></a>
+    <sgds-mainnav-item><a href="#help">Help</a></sgds-mainnav-item>
+  </sgds-mainnav>
+
+  <main id="main" tabindex="-1" class="sgds-container sgds:py-layout-md">
+    <sgds-alert show variant="warning" outlined title="Prototype">
+          <sgds-icon slot="icon" name="exclamation-triangle-fill" size="md" aria-hidden="true"></sgds-icon>
+      This is a design prototype. The sign-in button opens the portal with a dummy account, Tan Ah Kow. No account details are collected.
+    </sgds-alert>
+
+    <div class="sgds-grid sgds:mt-layout-sm">
+      <div class="sgds-col-4 sgds-col-sm-8 sgds-col-lg-6">
+        <h1 class="sgds:text-heading-xl sgds:font-bold sgds:text-heading-default sgds:mb-component-md">Sign in to Digital Delivery Hub</h1>
+        <p class="sgds:text-body-lg sgds:text-body-default sgds:mb-layout-sm">Request, track, and govern digital products built with Agile teams, low-code, and AI. For public officers in the department only.</p>
+
+        <h2 class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mb-component-sm">Use your staff account</h2>
+        <p class="sgds:text-body-md sgds:text-body-default sgds:mb-component-md">You sign in with the same account you use for your work laptop and email. We never ask for your password on this page.</p>
+        <sgds-button size="lg" href="it-portal-v5.html#home" ariaLabel="Sign in with your staff account"><sgds-icon slot="leftIcon" name="login"></sgds-icon>Sign in with your staff account</sgds-button>
+
+        <h2 id="help" class="sgds:text-heading-md sgds:font-semibold sgds:text-heading-default sgds:mt-layout-sm sgds:mb-component-sm">Cannot sign in?</h2>
+        <ul class="sgds:list-disc sgds:pl-layout-sm sgds:text-body-md sgds:text-body-default sgds:flex sgds:flex-col sgds:gap-component-sm">
+          <li>Check that you are on the government network or connected through the department's remote access.</li>
+          <li>If your account is locked, contact the IT service desk at 6123 4567 (placeholder), Monday to Friday, 8:30am to 6pm.</li>
+          <li>Vendors and contractors need a sponsored staff account. Ask your project's product owner.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <sgds-footer
+    contactHref="it-portal-v5.html#help"
+    feedbackHref="/feedback"
+    faqHref="it-portal-v5.html#help"
+    privacyHref="/privacy"
+    termsOfUseHref="/terms-of-use"
+    sitemapHref="/sitemap"
+  ></sgds-footer>
+</body>
+</html>
