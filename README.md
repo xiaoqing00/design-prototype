@@ -6,7 +6,9 @@ A staff portal (sidebar app) where officers request new digital products, track 
 
 | Page | Open in your browser | Source |
 |---|---|---|
-| Prototype v3 (latest) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v3.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v3.html) | [files](it-portal/) |
+| Prototype v4 (latest, SGDS icons added) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v4.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v4.html) | [files](it-portal/) |
+| Sign-in page (v4) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v4-signin.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v4-signin.html) | |
+| Prototype v3 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v3.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v3.html) | [files](it-portal/) |
 | Sign-in page (v3) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v3-signin.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v3-signin.html) | |
 | Compliance dashboard (checks v3) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v3-compliance-dashboard.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v3-compliance-dashboard.html) | Ready with fixes: 0 Critical, 4 Major, 7 Minor, 2 Advisory |
 | Prototype v2 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v2.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v2.html) | [files](it-portal/) |
