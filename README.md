@@ -6,7 +6,9 @@ A staff portal (sidebar app) where officers request new digital products, track 
 
 | Page | Open in your browser | Source |
 |---|---|---|
-| Prototype v2 (latest) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v2.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v2.html) | [files](it-portal/) |
+| Prototype v3 (latest) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v3.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v3.html) | [files](it-portal/) |
+| Sign-in page (v3) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v3-signin.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v3-signin.html) | |
+| Prototype v2 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v2.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v2.html) | [files](it-portal/) |
 | Sign-in page (v2) | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v2-signin.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v2-signin.html) | |
 | Prototype v1 | [GitHub Pages](https://xiaoqing00.github.io/design-prototype/it-portal/it-portal-v1.html) · [Quick view](https://raw.githack.com/xiaoqing00/design-prototype/main/it-portal/it-portal-v1.html) | [files](it-portal/) |
 
@@ -28,14 +30,14 @@ A staff portal (sidebar app) where officers request new digital products, track 
 | 12 | Sign in and access denied | Everyone | Staff single sign-on; a clear page when a role is missing | v2 |
 | 13 | AI risk assessment form | Product owners, AI Governance | The full risk questionnaire with a live risk-level preview, and the reviewer's decision screen | v2 |
 | 14 | Low-code environment request | Low-code developers | Ask for an ODC development, test or production environment | v2 |
-| 15 | Reports | Management | Portfolio health, delivery trends, AI risk over time, spend | Next |
-| 16 | Administration | Portal admins | Users and roles, divisions, checklists and templates | Next |
-| 17 | Notifications and profile | Everyone | Alerts, email preferences, your roles | Next |
+| 15 | Reports | Management | Portfolio health, delivery trends, AI risk over time, spend, with a table for every chart and a CSV download | v3 |
+| 16 | Administration | Portal admins | Users and roles, divisions, checklists and templates | v3 |
+| 17 | Notifications and profile | Everyone | Alerts, email preferences, your roles | v3 |
 | 18 | System pages | Everyone | Page not found, service error, session timeout | v2 |
 
-To see other states in v2, add one of these after `.html` in the address: `?fail` (request not sent), `?role=requester` (no access to Approvals) or `?timeout` (session timeout warning). Go to `#error` for the service error page, or any unknown address such as `#xyz` for page not found.
+To see other states in v2 and v3, add one of these after `.html` in the address: `?fail` (request not sent), `?role=requester` (no access to Approvals, Reports or Administration) or `?timeout` (session timeout warning). Go to `#error` for the service error page, or any unknown address such as `#xyz` for page not found.
 
-Built with SGDS web components 3.34.0.
+Built with SGDS web components 3.34.0. Charts in v3 use Apache ECharts 5.6.0 with the SGDS data-visualisation palette.
 
 ## Register a bus and driver
 
